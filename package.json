@@ -1,0 +1,35 @@
+{
+  "name": "suite-es",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Suite open source « Enseignement scientifique » (lycée, Première et Terminale)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:pages && npm run build:offline",
+    "build:pages": "vite build && node scripts/post-build.mjs",
+    "build:offline": "vite build --mode offline",
+    "build:evolab": "node scripts/build-evolab.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

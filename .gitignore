@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-offline/
+public/evolab/
+test-results/
+playwright-report/
+*.log
+.DS_Store
