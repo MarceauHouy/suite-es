@@ -233,6 +233,8 @@ export class Chart {
   }
 
   private draw(): void {
+    // Graphique retiré de la page (module quitté ou réinitialisé) : on se détache tout seul.
+    if (!this.el.isConnected) { this.destroy(); return; }
     const wrap = this.canvas.parentElement!;
     const W = wrap.clientWidth;
     if (W === 0) return;
@@ -414,7 +416,7 @@ function drawSeries(ctx: CanvasRenderingContext2D, s: Series, st: { color: strin
   } else if (type === "band" && s.y2) {
     ctx.globalAlpha = (s.opacity ?? 1) * 0.25;
     ctx.beginPath();
-    for (let i = 0; i < n; i++) i ? ctx.lineTo(sx(s.x[i]), sy(s.y2[i])) : ctx.moveTo(sx(s.x[i]), sy(s.y2[i]));
+    for (let i = 0; i < n; i++) { if (i) ctx.lineTo(sx(s.x[i]), sy(s.y2[i])); else ctx.moveTo(sx(s.x[i]), sy(s.y2[i])); }
     for (let i = n - 1; i >= 0; i--) ctx.lineTo(sx(s.x[i]), sy(s.y[i]));
     ctx.closePath(); ctx.fill();
   } else if (type !== "scatter") {
