@@ -301,10 +301,21 @@ export class Chart {
       ctx.beginPath(); ctx.moveTo(left, sy(l.y)); ctx.lineTo(left + pw, sy(l.y)); ctx.stroke();
       if (l.label) { ctx.setLineDash([]); ctx.fillStyle = l.color ?? fg; ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillText(l.label, left + pw - 4, sy(l.y) - 2); }
     }
-    for (const l of this.ann.vlines ?? []) {
+    // étiquettes des droites verticales : rangée suivante si elles se chevaucheraient
+    const rowsEnd: number[] = [];
+    for (const l of [...(this.ann.vlines ?? [])].sort((a, b) => a.x - b.x)) {
       ctx.strokeStyle = l.color ?? fg; ctx.lineWidth = 1.5 * lw; ctx.setLineDash(l.dash ?? [6, 4]);
       ctx.beginPath(); ctx.moveTo(sx(l.x), top); ctx.lineTo(sx(l.x), top + ph); ctx.stroke();
-      if (l.label) { ctx.setLineDash([]); ctx.fillStyle = l.color ?? fg; ctx.textAlign = sx(l.x) > left + pw * 0.75 ? "right" : "left"; ctx.textBaseline = "top"; ctx.fillText(l.label, sx(l.x) + (ctx.textAlign === "left" ? 4 : -4), top + 4); }
+      if (l.label) {
+        ctx.setLineDash([]); ctx.fillStyle = l.color ?? fg; ctx.textBaseline = "top";
+        const w = ctx.measureText(l.label).width, right = sx(l.x) > left + pw * 0.75;
+        ctx.textAlign = right ? "right" : "left";
+        const x0 = right ? sx(l.x) - 4 - w : sx(l.x) + 4;
+        let row = rowsEnd.findIndex((end) => end < x0);
+        if (row < 0) { row = rowsEnd.length; rowsEnd.push(0); }
+        rowsEnd[row] = x0 + w + 6;
+        ctx.fillText(l.label, right ? sx(l.x) - 4 : sx(l.x) + 4, top + 4 + row * font * 1.25);
+      }
     }
     for (const p of this.ann.points ?? []) {
       ctx.setLineDash([]); ctx.fillStyle = p.color ?? fg;
