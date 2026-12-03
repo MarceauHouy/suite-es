@@ -99,5 +99,7 @@ describe("CSV et format", () => {
     expect(fmt(1234.5, 5)).toBe("1 234,5");
     expect(fmtSci(2.898e-3, 4)).toBe("2,898 × 10⁻³");
     expect(parseNumber("3,5")).toBe(3.5);
+    expect(parseNumber(fmtSci(1234567, 7))).toBe(1234567);
+    expect(parseNumber("2,5 × 10⁻³")).toBe(0.0025);
   });
 });
