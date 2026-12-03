@@ -8,9 +8,9 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run build:pages && npm run build:offline",
-    "build:pages": "vite build && node scripts/post-build.mjs",
-    "build:offline": "vite build --mode offline",
-    "build:evolab": "node scripts/build-evolab.mjs",
+    "build:pages": "node scripts/build-evolab.mjs && vite build && node scripts/post-build.mjs",
+    "build:offline": "vite build --mode offline && node scripts/post-build-offline.mjs",
+    "build:evolab": "node scripts/build-evolab.mjs --build",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && tsc --noEmit",

@@ -1,0 +1,26 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:offline
+      - name: Publier la Release avec le fichier hors ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist-offline/suite-es-hors-ligne.html \
+            --title "Suite Enseignement scientifique $GITHUB_REF_NAME" \
+            --notes "Version hors ligne : télécharger **suite-es-hors-ligne.html** puis l'ouvrir par double-clic (Firefox ou Chrome), sans connexion Internet. Version en ligne : https://marceauhouy.github.io/suite-es/" \
+            || gh release upload "$GITHUB_REF_NAME" dist-offline/suite-es-hors-ligne.html --clobber

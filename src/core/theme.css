@@ -194,3 +194,8 @@ select, .control input[type="text"], .input-unit input { font: inherit; padding:
   body.printing-fiche details > * { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* ---------- EvoLab intégré ---------- */
+.evolab-list { padding-left: 1.1em; margin: 0; font-size: 0.92rem; }
+.evolab-list li { margin-bottom: 0.3em; }
+.evolab-frame iframe { width: 100%; height: calc(100vh - 7rem); min-height: 560px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
