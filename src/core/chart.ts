@@ -261,7 +261,9 @@ export class Chart {
     const fx = ax.format ?? ((v: number) => fmt(v, 4));
     const fy = ay.format ?? ((v: number) => fmt(v, 4));
     const yLabW = Math.max(...yt.map((v) => ctx.measureText(fy(v)).width), 10);
-    const left = Math.ceil(yLabW + font * 2.6), right = Math.ceil(font * 1.2), top = Math.ceil(font * 0.9), bottom = Math.ceil(font * 3.3);
+    // marge droite : la moitié de la dernière graduation de x doit tenir
+    const lastX = xt.length ? ctx.measureText(fx(xt[xt.length - 1])).width / 2 : 0;
+    const left = Math.ceil(yLabW + font * 2.6), right = Math.ceil(Math.max(font * 1.2, lastX + 4)), top = Math.ceil(font * 0.9), bottom = Math.ceil(font * 3.3);
     const pw = Math.max(10, W - left - right), ph = Math.max(10, Hh - top - bottom);
     const tx = (v: number) => (ax.log ? Math.log10(v) : v), ty = (v: number) => (ay.log ? Math.log10(v) : v);
     const X0 = tx(x0), X1 = tx(x1), Y0 = ty(y0), Y1 = ty(y1);

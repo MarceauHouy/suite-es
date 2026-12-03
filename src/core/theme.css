@@ -41,6 +41,7 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5em; }
 a { color: var(--accent); }
 p { margin: 0 0 0.6em; }
 .muted { color: var(--muted); }
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 sub, sup { line-height: 0; }
@@ -131,7 +132,7 @@ select, .control input[type="text"], .input-unit input { font: inherit; padding:
 .seg { flex: 1 1 auto; font: inherit; font-size: 0.9rem; padding: 0.4em 0.6em; border: none; border-right: 1px solid var(--border); background: var(--panel); color: var(--fg); cursor: pointer; min-height: 2.3em; }
 .seg:last-child { border-right: none; }
 .seg[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
-.group { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.8rem 0.8rem; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.group { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.8rem 0.8rem; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
 .group > legend { font-weight: 700; padding: 0 0.3em; }
 .readouts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .readout { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.45rem 0.8rem; min-width: 9rem; }
