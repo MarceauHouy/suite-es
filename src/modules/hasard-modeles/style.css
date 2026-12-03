@@ -1,0 +1,22 @@
+/* Styles propres au module Hasard & Modèles (classes préfixées hm-). */
+.hm-derniers { margin: 0.4em 0 0.8em; overflow-wrap: anywhere; }
+.hm-decision { margin-top: 1rem; }
+.hm-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem 1rem; }
+.hm-modeles { margin: 0.8rem 0; overflow-x: auto; }
+.hm-modeles table { width: 100%; }
+.hm-choisi th, .hm-choisi td { font-weight: 700; }
+.readout.hm-choisi { outline: 2px solid currentColor; }
+.hm-enonce-eleve { font-size: 1.2em; }
+.hm-tableau .hm-enonce { font-size: 2em; line-height: 1.3; margin: 0.3em 0 0.5em; }
+.hm-tableau .hm-correction { font-size: 1.4em; }
+.hm-champ { font-size: 1.2em; max-width: 12em; min-height: 44px; }
+.hm-verdict { font-weight: 700; font-size: 1.15em; }
+.hm-juste { color: #006b3c; }
+.hm-faux { color: #a8200d; }
+.hm-correction { margin-top: 0.5em; }
+/* le socle donne display:flex aux .control, ce qui annule l'attribut hidden */
+.hm [hidden] { display: none !important; }
+/* un fieldset prend par défaut la largeur minimale de son contenu (longues options de liste) */
+.hm .group { min-width: 0; }
+.hm select { max-width: 100%; }
+.hm-grille > :first-child { grid-column: 1 / -1; }
