@@ -25,3 +25,4 @@ scientifique de Première (BO n° 14 du 2 avril 2026, rentrée 2026). Numéros d
 | 17 | [Capture-Recapture](../src/modules/capture-recapture/) | Terminale | Thème 3 · Une histoire du vivant | 3.1 | SVT, Maths | biodiversité, estimation d'effectif, échantillonnage, capture-recapture, marquage, Lincoln-Petersen |
 | 18 | [Dérive & Hardy-Weinberg](../src/modules/derive/) | Terminale | Thème 3 · Une histoire du vivant | 3.1 | SVT, Maths | dérive génétique, Hardy-Weinberg, fréquence allélique, taille de population, fixation, perte |
 | 18 | [EvoLab — laboratoire complet](../src/modules/evolab/) | Terminale | Thème 3 · Une histoire du vivant | 3.1, 3.2 | SVT, Maths | EvoLab, évolution, sélection naturelle, dérive, migration, mutation |
+| 19 | [Phylo](../src/modules/phylo/) | Terminale | Thème 3 · Une histoire du vivant | 3.2, 3.3 | SVT | phylogénie, arbre phylogénétique, parcimonie, matrice de caractères, état dérivé, innovation évolutive |

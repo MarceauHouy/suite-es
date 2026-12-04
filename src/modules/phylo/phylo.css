@@ -1,0 +1,13 @@
+.phylo-svg { display: block; max-width: 760px; }
+.phylo-matrice th, .phylo-matrice td { text-align: center; vertical-align: bottom; }
+.phylo-nom { font: inherit; font-size: 0.85rem; width: 9rem; padding: 0.2em 0.3em; border: 1px solid var(--border); border-radius: 3px; }
+.phylo-matrice thead .phylo-nom { width: 7rem; display: block; margin: 0.2rem auto; }
+.phylo-num { display: block; font-weight: 700; }
+.phylo-cell { font: inherit; font-weight: 700; width: 2.2rem; height: 2.2rem; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); cursor: pointer; }
+.phylo-cell.etat-1 { background: #d7ecdc; border-color: #1e7a3c; }
+.phylo-cell.etat-\? { background: #f2f2f2; color: #666; font-style: italic; }
+.phylo-externe th input { font-style: italic; }
+.phylo-legende { columns: 2; font-size: 0.95rem; }
+.phylo-choisi td { background: #eef5fb; }
+@media (max-width: 700px) { .phylo-legende { columns: 1; } }
+.phylo-gauche { text-align: left !important; }
