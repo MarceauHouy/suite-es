@@ -1,0 +1,4 @@
+.ens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.ens-grid h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.ens-svg { display: block; max-height: 360px; }
+.projection .ens-grid { grid-template-columns: 1fr; }
