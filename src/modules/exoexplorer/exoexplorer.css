@@ -1,0 +1,9 @@
+.exo-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 1rem; align-items: start; margin-bottom: 1rem; }
+.exo-fiche h3 { margin: 0 0 0.5rem; }
+.exo-fiche ul { margin: 0; padding-left: 1.1rem; }
+.exo-fiche li { margin-bottom: 0.2rem; }
+.exo-table { max-height: 420px; }
+@media (max-width: 900px) { .exo-grid { grid-template-columns: 1fr; } }
+.projection .exo-grid { grid-template-columns: 1fr; }
+.exo-search { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
+.exo-search input { font: inherit; font-weight: 400; padding: 0.4em 0.6em; border: 1px solid var(--border); border-radius: 4px; min-height: 2.3em; }
