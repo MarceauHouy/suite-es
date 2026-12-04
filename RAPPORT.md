@@ -6,8 +6,8 @@ Mis à jour le 4 décembre 2026.
 
 | État | Modules |
 |---|---|
-| Terminés et testés | Demi-Vie (1), Maille 3D (2), Corps Noir (3), Bilan Terre (4), Ensoleillement (5), Ératosthène (6), Lunaisons (7), ExoExplorer (8), Spectro (9), Numérison (10), Décibels (11), LabCapteur (12), ClimatLab (13), Réseau (15), Capture-Recapture (17), Dérive & Hardy-Weinberg (18), Phylo (19), Démographie (20), EvoLab — laboratoire complet, Hasard & Modèles (22) |
-| À construire | Atmosphère (14), Empreinte (16) |
+| Terminés et testés | Demi-Vie (1), Maille 3D (2), Corps Noir (3), Bilan Terre (4), Ensoleillement (5), Ératosthène (6), Lunaisons (7), ExoExplorer (8), Spectro (9), Numérison (10), Décibels (11), LabCapteur (12), ClimatLab (13), Atmosphère (14), Réseau (15), Capture-Recapture (17), Dérive & Hardy-Weinberg (18), Phylo (19), Démographie (20), EvoLab — laboratoire complet, Hasard & Modèles (22) |
+| À construire | Empreinte (16) |
 
 Specs des modules restants : [`docs/dev/SPECS-MODULES.md`](docs/dev/SPECS-MODULES.md).
 

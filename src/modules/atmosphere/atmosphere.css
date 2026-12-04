@@ -1,0 +1,6 @@
+.atm-frise svg { display: block; }
+.atm-ev { cursor: pointer; }
+.atm-ev:focus { outline: none; }
+.atm-ev:focus-visible > * { stroke: #000; stroke-width: 3; }
+.atm-info { margin: 0.8rem 0 1rem; }
+.atm-info p { margin: 0.3rem 0 0; }
