@@ -9,7 +9,7 @@ const metas = import.meta.glob<{ default: ModuleMeta }>("./modules/*/meta.ts", {
 const fiches = import.meta.glob<{ default: Fiche }>("./modules/*/fiche.ts", { eager: true });
 const mounts = import.meta.glob("./modules/*/index.ts");
 const dir = (p: string) => p.split("/").at(-2)!;
-const all = Object.entries(metas).map(([p, m]) => ({ dir: dir(p), m: m.default })).filter((x) => x.dir !== "test-socle");
+const all = Object.entries(metas).map(([p, m]) => ({ dir: dir(p), m: m.default }));
 
 describe("registre des modules", () => {
   it.each(all.map((x) => [x.dir, x]))("%s : méta-données complètes", (_, { dir, m }) => {

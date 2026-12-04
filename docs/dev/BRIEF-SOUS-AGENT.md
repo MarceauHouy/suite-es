@@ -10,7 +10,7 @@ Racine du projet : `/home/marceau/Bureau/Maison de Claude/suite-es/`
 ## À lire d'abord
 1. `docs/API-SOCLE.md` : l'API du socle (coque, contrôles, graphiques, tableau, CSV/PNG, maths, constantes).
 2. `src/core/*.ts` si un détail te manque (ne les modifie pas).
-3. `src/modules/test-socle/` : exemple minimal d'utilisation (module temporaire, il sera supprimé).
+3. `src/modules/corps-noir/` : exemple complet et court d'un module (modèle, vue, fiche, tests).
 
 ## Règles strictes
 - Tu n'écris **que** dans `src/modules/<ton-id>/`. Ne modifie ni `src/core`, ni `package.json`, ni
