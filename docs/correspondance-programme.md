@@ -14,6 +14,7 @@ scientifique de Première (BO n° 14 du 2 avril 2026, rentrée 2026). Numéros d
 | 3 | [Corps Noir](../src/modules/corps-noir/) | Première | Thème 2 · Le Soleil, notre source d'énergie | 2.1 | PC | corps noir, spectre, Planck, loi de Wien, Stefan-Boltzmann, rayonnement thermique |
 | 4 | [Bilan Terre](../src/modules/bilan-terre/) | Première | Thème 2 · Le Soleil, notre source d'énergie | 2.2 | PC, SVT | bilan radiatif, albédo, effet de serre, température d'équilibre, modèle, rayonnement infrarouge |
 | 5 | [Ensoleillement](../src/modules/ensoleillement/) | Première | Thème 2 · Le Soleil, notre source d'énergie | 2.1 | PC, SVT | puissance solaire, rayonnement reçu, latitude, saisons, inclinaison, déclinaison |
+| 6 | [Ératosthène](../src/modules/eratosthene/) | Première | Thème 3 · La Terre, un astre singulier | 3.1 | PC, SVT, Maths | forme de la Terre, Ératosthène, circonférence, rayon terrestre, méridien, horizon |
 | 7 | [Lunaisons](../src/modules/lunaisons/) | Première | Thème 3 · La Terre, un astre singulier | 3.3 | PC, SVT | phases de la Lune, lunaison, mois synodique, mois sidéral, géocentrisme, héliocentrisme |
 | 9 | [Spectro](../src/modules/spectro/) | Première | Thème 4 · Son et musique, porteurs d'information | 4.1, 4.2 | PC | son, fréquence, période, spectre, harmoniques, fondamentale |
 | 10 | [Numérison](../src/modules/numerison/) | Première | Thème 4 · Son et musique, porteurs d'information | 4.3 | PC, Maths | numérisation, échantillonnage, quantification, fréquence d'échantillonnage, bits, taille de fichier |

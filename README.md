@@ -34,7 +34,7 @@ questions élèves avec corrigé, sources).
 |---|---|
 | **Thème 1 · Une longue histoire de la matière** — Demi-Vie, Maille 3D | **Thème 1 · Science, climat et société** — *ClimatLab*, *Atmosphère* |
 | **Thème 2 · Le Soleil, notre source d'énergie** — Corps Noir, Bilan Terre, Ensoleillement | **Thème 2 · Le futur des énergies** — *Réseau*, *Empreinte* |
-| **Thème 3 · La Terre, un astre singulier** — *Ératosthène*, Lunaisons, *ExoExplorer* | **Thème 3 · Une histoire du vivant** — Capture-Recapture, Dérive & Hardy-Weinberg, EvoLab, *Phylo*, *Démographie* |
+| **Thème 3 · La Terre, un astre singulier** — Ératosthène, Lunaisons, *ExoExplorer* | **Thème 3 · Une histoire du vivant** — Capture-Recapture, Dérive & Hardy-Weinberg, EvoLab, *Phylo*, *Démographie* |
 | **Thème 4 · Son et musique, porteurs d'information** — Spectro, Numérison, *Décibels* | |
 | **Projet expérimental et numérique** — *LabCapteur* | |
 | **Mathématiques intégrées (2026)** — Hasard & Modèles | |
