@@ -1,6 +1,6 @@
 # État du projet et limites connues
 
-Mis à jour le 4 décembre 2026.
+Mis à jour le 6 décembre 2026 (après l'audit de tous les modules).
 
 ## Modules
 
@@ -31,5 +31,9 @@ Ensoleillement : la carte latitude × jour, facultative dans la spec, n'est pas 
 - **Micro en `file://`** : selon le navigateur, l'accès au micro peut être refusé dans le fichier hors
   ligne (modules Spectro, LabCapteur) ; ces modules proposent l'import d'un fichier.
 - **Interface d'EvoLab en anglais** (projet séparé).
+- **Import CSV d'une seule colonne en décimales françaises** (`1,5` par ligne) : lu comme deux colonnes,
+  car indiscernable d'un CSV anglais « x,y » d'entiers. Utiliser le point-virgule comme séparateur.
+- **Lecteurs d'écran** : les valeurs calculées sont annoncées à chaque mouvement de curseur (régions
+  `aria-live`) ; bavard, mais les retirer couperait l'annonce des résultats. À valider avec des utilisateurs.
 - **TypeScript 6** et non 7, tant que typescript-eslint ne prend pas en charge la version 7
   (voir [`DECISIONS.md`](DECISIONS.md)).
