@@ -45,7 +45,8 @@ async function run(browserName, target) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
   const errors = [], external = [];
-  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  // machine sans GPU (CI) : three.js journalise l'échec de WebGL, le module affiche alors « 3D indisponible » (repli prévu)
+  page.on("console", (m) => { if (m.type() === "error" && !/WebGL/.test(m.text())) errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(`exception : ${e.message}`));
   context.on("request", (r) => {
     const u = r.url();
