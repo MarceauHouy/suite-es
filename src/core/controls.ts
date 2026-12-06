@@ -1,5 +1,5 @@
 // Contrôles de formulaire homogènes et accessibles (label relié, clavier, tactile).
-import { h, newId } from "./dom";
+import { h, newId, typo } from "./dom";
 import { fmt, parseNumber } from "./format";
 
 export interface SliderOptions {
@@ -153,7 +153,7 @@ export function readout(label: string, unit = "", digits = 4): Readout {
   const v = h("span", { class: "readout-value" }, "—");
   const n = h("span", { class: "readout-note" });
   const el = h("div", { class: "readout", role: "status", "aria-live": "polite" }, h("span", { class: "readout-label" }, label), h("span", null, v, unit ? h("span", { class: "unit" }, " " + unit) : null), n);
-  return { el, set(value, note) { v.textContent = typeof value === "number" ? fmt(value, digits) : value; n.textContent = note ?? ""; } };
+  return { el, set(value, note) { v.textContent = typeof value === "number" ? fmt(value, digits) : typo(value); n.textContent = typo(note ?? ""); } };
 }
 
 /** Encart pédagogique (définition, mise en garde…). */

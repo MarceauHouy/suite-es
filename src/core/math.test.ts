@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createRng, mean, std, variance, linearFit, quadraticFit, exponentialFit, ciMean95, ciProportion95, tQuantile975, histogram, quantile } from "./math";
 import { parseCSV, toCSV } from "./csv";
+import { typo } from "./dom";
 import { fmt, fmtSci, parseNumber } from "./format";
 
 describe("générateur à graine", () => {
@@ -98,6 +99,10 @@ describe("CSV et format", () => {
   it("CSV : seuls les nombres décimaux sont convertis, signe moins typographique accepté", () => {
     const p = parseCSV("code;v\n0x1A;−2,5\nInfinity;1e3\n");
     expect(p.rows).toEqual([["0x1A", -2.5], ["Infinity", 1000]]);
+  });
+  it("typographie : espaces insécables, URL et code intacts", () => {
+    expect(typo("Dose : 95 % ? « oui »")).toBe("Dose\u00a0: 95\u00a0%\u00a0? «\u00a0oui\u00a0»");
+    expect(typo("https://x.fr build:evolab")).toBe("https://x.fr build:evolab");
   });
   it("format français", () => {
     expect(fmt(1234.5, 5)).toBe("1 234,5");

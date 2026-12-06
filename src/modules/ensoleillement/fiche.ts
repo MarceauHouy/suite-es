@@ -22,6 +22,7 @@ export default {
     { q: "Pourquoi la moyenne annuelle reçue sur toute la Terre vaut-elle S/4 ≈ 340 W·m<sup>−2</sup> ?", r: "La Terre intercepte le rayonnement sur un disque d'aire πR², mais cette puissance se répartit sur toute sa surface, d'aire 4πR² : la moyenne vaut S × πR² / (4πR²) = S/4." },
   ],
   vigilance: [
+    "Aux boutons « 20 mars » et « 22 sept. », la déclinaison vaut −0,46° et +0,64° et non 0 : l'équinoxe tombe à un instant précis de la journée, alors que le module calcule pour un jour entier (formule de Spencer). À l'équateur, la durée du jour affichée est donc proche de 12 h, sans être exacte.",
     "Les valeurs sont celles reçues <strong>au sommet de l'atmosphère</strong> : au sol, l'atmosphère (nuages, absorption, diffusion) réduit fortement la puissance reçue.",
     "Heure <strong>solaire</strong> : 12 h quand le Soleil est au plus haut. En France métropolitaine, midi solaire tombe vers 13 h 50 en heure d'été et 12 h 50 en heure d'hiver à Paris (selon la longitude et l'équation du temps).",
     "La durée du jour est calculée pour le centre du Soleil, sans réfraction atmosphérique : les éphémérides donnent quelques minutes de plus. Le schéma du globe est hors échelle.",

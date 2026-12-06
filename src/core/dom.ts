@@ -11,6 +11,9 @@ type Attrs = Record<string, unknown> & {
  * - les clés "on…" posent des écouteurs ; "html" pose innerHTML (contenu de confiance uniquement) ;
  * - les autres clés deviennent des attributs (false/null/undefined = absent, true = présent).
  */
+/** Typographie française : espace insécable avant « : ; ? ! % » et après « (pas de coupure de ligne au mauvais endroit). */
+export const typo = (s: string) => s.replace(/ ([:;?!%»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+
 export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs | null = null, ...children: Child[]): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag);
   if (attrs) {
@@ -19,7 +22,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs | 
       if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v as EventListener);
       else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
       else if (k === "dataset") Object.assign(el.dataset, v);
-      else if (k === "html") el.innerHTML = String(v);
+      else if (k === "html") el.innerHTML = typo(String(v));
       else if (k === "value" && "value" in el) (el as HTMLInputElement).value = String(v);
       else if (k === "checked" && "checked" in el) (el as HTMLInputElement).checked = Boolean(v);
       else el.setAttribute(k === "className" ? "class" : k, v === true ? "" : String(v));
@@ -32,7 +35,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs | 
 export function append(parent: Element, ...children: Child[]): void {
   for (const c of children) {
     if (c === null || c === undefined || c === false) continue;
-    parent.append(typeof c === "number" ? String(c) : c);
+    parent.append(typeof c === "number" ? String(c) : typeof c === "string" ? typo(c) : c);
   }
 }
 

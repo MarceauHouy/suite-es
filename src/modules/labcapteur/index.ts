@@ -130,6 +130,8 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     if (etat.rows.length >= MAX_LIGNES) { arreter(); etatAcq.textContent = `Limite de ${MAX_LIGNES} mesures atteinte.`; return; }
     etat.rows.push(r); table.setRows(etat.rows); sauver(etat); update();
   }
+  // nouvelle acquisition sur un tableau non vide : le temps reprend après la dernière mesure (abscisses croissantes)
+  const origine = () => { const xs = etat.rows.map((r) => r.x).filter((x): x is number => typeof x === "number"); return performance.now() - (xs.length ? (Math.max(...xs) + INTERVALLE.value) * 1000 : 0); };
   const temps = () => Math.round((performance.now() - t0) / 10) / 100;
 
   async function demarrer() {
@@ -140,7 +142,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
         ctx = new AudioContext(); void ctx.resume(); analyseur = ctx.createAnalyser(); analyseur.fftSize = 8192;
         ctx.createMediaStreamSource(flux).connect(analyseur);
         const buf = new Float32Array(analyseur.fftSize), spec = new Float32Array(analyseur.frequencyBinCount);
-        t0 = performance.now();
+        t0 = origine();
         const mesurer = () => {
           if (!analyseur || !ctx) return;
           if (mesureMicro.value === "niveau") { analyseur.getFloatTimeDomainData(buf); ajouter({ x: temps(), y1: Math.round(dbfs(buf) * 10) / 10 }); }
@@ -156,7 +158,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
         const decodeur = new TextDecoderStream();
         finPipe = port.readable!.pipeTo(decodeur.writable).catch(() => undefined);
         lecteur = decodeur.readable.getReader();
-        t0 = performance.now();
+        t0 = origine();
         void lireSerie();
       } else return;
       acquisition = true; btnAcq.textContent = "■ Arrêter l'acquisition"; etatAcq.textContent = "Acquisition en cours…";

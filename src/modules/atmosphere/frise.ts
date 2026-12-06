@@ -18,7 +18,7 @@ export const ERES: Intervalle[] = [
 export interface Evenement { nom: string; ma: number; jusqua?: number; texte: string }
 /** Cinq grandes extinctions ; part des espèces disparues d'après la synthèse de Wikipédia (« Extinction event », consultée le 4 décembre 2026). */
 export const EXTINCTIONS: Evenement[] = [
-  { nom: "Extinction de la fin de l'Ordovicien", ma: 443.8, texte: "Environ 71 % des espèces disparaissent, lors de deux épisodes liés à une glaciation." },
+  { nom: "Extinction de la fin de l'Ordovicien", ma: 443.8, texte: "Environ 71 % des espèces marines disparaissent (Stanley 2016 ; les estimations plus anciennes donnent environ 85 %), lors de deux épisodes liés à une glaciation." },
   { nom: "Extinction du Dévonien supérieur", ma: 372.2, texte: "Au moins 70 % des espèces ; les récifs sont particulièrement touchés (événement de Kellwasser)." },
   { nom: "Extinction Permien-Trias", ma: 251.9, texte: "La plus grave : environ 81 % des espèces marines disparaissent ; volcanisme massif des trapps de Sibérie." },
   { nom: "Extinction Trias-Jurassique", ma: 201.4, texte: "70 à 75 % des espèces ; volcanisme de la province magmatique centre-atlantique." },

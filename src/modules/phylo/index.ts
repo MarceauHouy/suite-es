@@ -23,7 +23,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const j = JEUX.find((x) => x.id === JEU.value);
     m = j ? copie(j.matrice) : { taxons: ["Groupe externe", "A", "B", "C"], caracteres: ["Caractère 1", "Caractère 2"], etats: [[0, 0], [0, 0], [0, 0], [0, 0]], externe: 0 };
     noteJeu.replaceChildren(...(j?.note ? [note("À propos de ce jeu", j.note, "warning")] : []));
-    toutRecalculer();
+    oublierChoix(); toutRecalculer();
   } });
   const noteJeu = h("div");
   const EXT = select<string>({ label: "Groupe externe", value: "0", options: [], onChange: () => { m.externe = Number(EXT.value); toutRecalculer(); } });
@@ -37,9 +37,10 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
 
   // ---------- matrice ----------
   const zoneMat = h("div", { class: "table-wrap" });
+  let plusCar: HTMLButtonElement;
   const outils = buttonRow(
     button("+ Taxon", () => { m.taxons.push(`Taxon ${m.taxons.length + 1}`); m.etats.push(m.caracteres.map(() => 0)); toutRecalculer(); }, "small"),
-    button("+ Caractère", () => { if (m.caracteres.length >= MAX_CARACTERES) return; m.caracteres.push(`Caractère ${m.caracteres.length + 1}`); m.etats.forEach((l) => l.push(0)); toutRecalculer(); }, "small"));
+    plusCar = button("+ Caractère", () => { if (m.caracteres.length >= MAX_CARACTERES) return; m.caracteres.push(`Caractère ${m.caracteres.length + 1}`); m.etats.forEach((l) => l.push(0)); toutRecalculer(); }, "small"));
   tMat.append(note("Coder la matrice", "Pour chaque taxon et chaque caractère : 0 = état ancestral (celui du groupe externe), 1 = état dérivé (innovation), ? = inconnu (fossile incomplet, caractère discuté). Cliquer sur une case (ou Entrée / Espace) pour changer son état. Les noms sont modifiables."),
     zoneMat, outils, h("p", { class: "help", id: "phylo-taille" }));
 
@@ -61,7 +62,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
           if (m.taxons.length <= 4) return;
           m.taxons.splice(i, 1); m.etats.splice(i, 1);
           if (m.externe === i) m.externe = 0; else if (m.externe > i) m.externe--;
-          toutRecalculer();
+          oublierChoix(); toutRecalculer();
         } }, "×")));
     });
     // garder le focus clavier : la matrice est reconstruite, l'élément focalisé est retrouvé par son libellé
@@ -72,6 +73,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     else if (lab) zoneMat.querySelector<HTMLElement>(`[aria-label="${CSS.escape(lab)}"]`)?.focus();
     const n = m.taxons.length;
     document.getElementById("phylo-taille")!.textContent = `${n} taxons : ${nombreArbres(n).toLocaleString("fr-FR")} arbres possibles. ${n <= MAX_EXHAUSTIF ? "Ils sont tous examinés." : `Au-delà de ${MAX_EXHAUSTIF} taxons, recherche heuristique (l'arbre optimal n'est pas garanti).`} Il faut au moins 4 taxons.`;
+    plusCar.disabled = m.caracteres.length >= MAX_CARACTERES; plusCar.title = plusCar.disabled ? `${MAX_CARACTERES} caractères au plus` : "";
   }
 
   // ---------- arbre ----------
@@ -89,7 +91,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   // ---------- fossile ----------
   const rFos = readout("Meilleur placement"), rFosS = readout("Score");
   const zoneFos = h("div", { class: "panel" }), tableFos = h("div", { class: "table-wrap" });
-  let placementChoisi = 0, listePlacements: ReturnType<typeof placements> = [];
+  let placementChoisi = 0, listePlacements: ReturnType<typeof placements> = [], cachePlacements = "";
   tFos.append(h("div", { class: "readouts" }, rFos.el, rFosS.el), zoneFos, tableFos,
     note("Un fossile n'est pas un ancêtre direct", "Un fossile se place toujours au bout d'une branche, comme une espèce actuelle : il possède ses propres caractères et ne peut pas être identifié à l'ancêtre commun (le nœud). On dit qu'il est plus ou moins proche d'une lignée. Avec des caractères inconnus (?), plusieurs placements sont souvent aussi bons.", "warning"));
 
@@ -105,9 +107,14 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const k = FOS.value === "" ? null : Number(FOS.value);
     if (k === null || k === m.externe) { rFos.set("—", "choisir un taxon"); rFosS.set("—"); zoneFos.replaceChildren(); tableFos.replaceChildren(); return; }
     // arbre de référence : le plus parcimonieux des autres taxons (fossile codé entièrement « ? », puis retiré)
-    const mSans: Matrice = { ...m, etats: m.etats.map((l, i) => (i === k ? l.map(() => null) : l)) };
-    const base = retirer(parcimonie(mSans).meilleurs[0], k) as Arbre;
-    listePlacements = placements(m, base, k).sort((a, b) => a.score - b.score);
+    // recherche coûteuse (exhaustive jusqu'à 9 taxons) : refaite seulement si la matrice ou le fossile change
+    const cleCache = JSON.stringify([m.etats, m.externe, k]);
+    if (cleCache !== cachePlacements) {
+      const mSans: Matrice = { ...m, etats: m.etats.map((l, i) => (i === k ? l.map(() => null) : l)) };
+      const base = retirer(parcimonie(mSans).meilleurs[0], k) as Arbre;
+      listePlacements = placements(m, base, k).sort((a, b) => a.score - b.score);
+      cachePlacements = cleCache;
+    }
     if (placementChoisi >= listePlacements.length) placementChoisi = 0;
     const best = listePlacements[0].score, nbBest = listePlacements.filter((p) => p.score === best).length;
     rFos.set(`à côté de : ${nomClade(listePlacements[0].sous)}`, nbBest > 1 ? `${nbBest} placements ex aequo` : undefined);
@@ -142,6 +149,9 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   }
 
   function majVue() { if (onglet === 0) dessinerMatrice(); else if (onglet === 1) majArbre(); else majFossile(); }
+
+  /** Les listes de taxons stockent un indice : après un changement de jeu ou une suppression, il désignerait un autre taxon. */
+  function oublierChoix() { TA.set("-1"); TB.set("-1"); FOS.set(""); }
 
   function toutRecalculer() {
     const opts = m.taxons.map((t, i) => ({ value: String(i), label: t }));

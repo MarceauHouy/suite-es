@@ -23,6 +23,7 @@ export default {
     { q: "Pourquoi les personnes âgées entendent-elles souvent mal les voix aiguës ou les consonnes « s », « f » ?", r: "La presbyacousie élève surtout le seuil d'audition dans les aigus (au-dessus de 2 kHz), là où se trouvent les composantes de ces consonnes." },
   ],
   vigilance: [
+    "La dose 100 % correspond à 8 h à 80 dB(A), valeur d'action inférieure du Code du travail (protections mises à disposition) ; la valeur d'action supérieure est 85 dB(A) et la valeur limite 87 dB(A) (en tenant compte des protections).",
     "Les niveaux réglementaires sont pondérés A (dB(A)) pour tenir compte de la sensibilité de l'oreille ; le module ne fait pas de différence entre dB et dB(A) pour les calculs.",
     "La règle « +3 dB ⇒ durée ÷ 2 » est une règle d'égale énergie (3 dB ≈ 10·log 2) ; elle sert de base à la réglementation européenne et française.",
     "L − SNR est une estimation grossière : l'affaiblissement réel dépend du spectre du bruit et surtout de la bonne mise en place de la protection.",

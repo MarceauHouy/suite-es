@@ -29,6 +29,7 @@ export default {
     "IAPWS, Revised Supplementary Release on Saturation Properties of Ordinary Water Substance (2011) et Revised Release on the Pressure along the Melting and Sublimation Curves (2011).",
     "Brion et al. 1998, section efficace de l'ozone à 295 K, via l'atlas spectral MPI-Mainz (Keller-Rudek et al. 2013, <em>Earth Syst. Sci. Data</em> 5, 365).",
     "ASTM G173-03, spectres solaires de référence (copie pvlib-python).",
+    "Ampleur des extinctions (espèces marines) : Stanley 2016, <em>PNAS</em> 113, E6325 (doi:10.1073/pnas.1613094113).",
     "OMS, bandes UV (UV-A 315-400 nm, UV-B 280-315 nm, UV-C 100-280 nm).",
     "Lyons et al. 2014, <em>Nature</em> 506, 307 ; Beerling et Berner 2000, <em>PNAS</em> 97, 12428 ; synthèses Wikipédia « Great Oxidation Event », « Geological history of oxygen » et « Extinction event » (consultées le 4 décembre 2026).",
   ],
