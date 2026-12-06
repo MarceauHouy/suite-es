@@ -21,7 +21,7 @@ function matches(m: ModuleMeta): boolean {
 
 function card(m: ModuleMeta): HTMLElement {
   return h("article", { class: "card", "data-id": m.id },
-    h("div", { class: "card-icon" }, icon(m.icone, 32)),
+    h("div", { class: "card-icon" }, icon(m.icone, 22)),
     h("div", { class: "card-body" },
       h("h4", null, h("a", { href: `#/${m.id}`, class: "card-link" }, m.nom)),
       h("p", { class: "card-resume" }, m.resume),
@@ -61,6 +61,7 @@ export function renderLauncher(root: HTMLElement, notice?: string): void {
     const list = modules.filter(matches);
     count.textContent = `${list.length} module${list.length > 1 ? "s" : ""} sur ${modules.length}`;
     results.replaceChildren();
+    const levels = h("div", { class: "levels" });
     for (const niv of ["premiere", "terminale"] as Niveau[]) {
       const ofLevel = list.filter((m) => m.niveau === niv);
       if (!ofLevel.length) continue;
@@ -69,8 +70,9 @@ export function renderLauncher(root: HTMLElement, notice?: string): void {
       for (const t of themes) {
         sec.append(h("h3", { class: "theme-title" }, t), h("div", { class: "cards" }, ...ofLevel.filter((m) => m.theme === t).map(card)));
       }
-      results.append(sec);
+      levels.append(sec);
     }
+    if (list.length) results.append(levels);
     if (!list.length) results.append(h("p", { class: "empty" }, "Aucun module ne correspond. Modifiez la recherche ou les filtres."));
   };
 
