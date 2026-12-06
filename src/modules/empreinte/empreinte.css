@@ -1,0 +1,5 @@
+.emp-liste { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.6rem; }
+.emp-etape { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(180px, 1fr) auto; gap: 0.8rem; align-items: center; }
+.emp-poste { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
+.emp-sel td { font-weight: 700; background: #eef5fb; }
+@media (max-width: 900px) { .emp-etape { grid-template-columns: 1fr; } }

@@ -25,6 +25,7 @@ scientifique de Première (BO n° 14 du 2 avril 2026, rentrée 2026). Numéros d
 | 13 | [ClimatLab](../src/modules/climatlab/) | Terminale | Thème 1 · Science, climat et société | 1.2, 1.3 | PC, SVT | climat, réchauffement climatique, effet de serre, forçage radiatif, CO₂, rétroaction |
 | 14 | [Atmosphère](../src/modules/atmosphere/) | Terminale | Thème 1 · Science, climat et société | 1.1 | SVT, PC | atmosphère primitive, dioxygène, Grande Oxydation, fers rubanés, stromatolithes, cyanobactéries |
 | 15 | [Réseau](../src/modules/reseau/) | Terminale | Thème 2 · Le futur des énergies | 2.1, 2.2, 2.3 | PC | réseau électrique, effet Joule, haute tension, transformateur, pertes, résistance |
+| 16 | [Empreinte](../src/modules/empreinte/) | Terminale | Thème 2 · Le futur des énergies | 2.4 | PC, SVT | chaîne énergétique, rendement, convertisseur, diagramme de Sankey, empreinte carbone, facteur d'émission |
 | 17 | [Capture-Recapture](../src/modules/capture-recapture/) | Terminale | Thème 3 · Une histoire du vivant | 3.1 | SVT, Maths | biodiversité, estimation d'effectif, échantillonnage, capture-recapture, marquage, Lincoln-Petersen |
 | 18 | [Dérive & Hardy-Weinberg](../src/modules/derive/) | Terminale | Thème 3 · Une histoire du vivant | 3.1 | SVT, Maths | dérive génétique, Hardy-Weinberg, fréquence allélique, taille de population, fixation, perte |
 | 18 | [EvoLab — laboratoire complet](../src/modules/evolab/) | Terminale | Thème 3 · Une histoire du vivant | 3.1, 3.2 | SVT, Maths | EvoLab, évolution, sélection naturelle, dérive, migration, mutation |
