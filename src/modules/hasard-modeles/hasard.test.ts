@@ -17,6 +17,9 @@ describe("expériences", () => {
     expect(construireExperience("urne", R).probas).toEqual([0.3, 0.2, 0.5]);
     expect(P_FILLE_REEL).toBeCloseTo(0.4878, 4);
   });
+  it("urne vide : une boule rouge par défaut, jamais de probabilités nulles", () => {
+    expect(construireExperience("urne", { ...R, urne: [0, 0, 0] }).probas).toEqual([1, 0, 0]);
+  });
 });
 
 describe("loi des grands nombres", () => {

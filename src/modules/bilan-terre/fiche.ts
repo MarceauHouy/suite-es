@@ -30,7 +30,7 @@ export default {
     },
     {
       q: "Préréglage « Terre actuelle » : écrire le bilan du sol. Quelles sont les deux sources d'énergie du sol, et laquelle est la plus grande dans ce modèle ?",
-      r: "Le sol reçoit 238 W·m⁻² du Soleil et 152 W·m⁻² de l'atmosphère, soit 390 W·m⁻², et il émet 390 W·m⁻² en infrarouge : bilan équilibré. Dans ce modèle le Soleil apporte davantage ; les mesures montrent au contraire que l'atmosphère renvoie environ 340 W·m⁻² vers le sol, plus que le solaire absorbé par le sol (≈ 160 W·m⁻²), car le modèle ignore la convection, l'évaporation et l'absorption du solaire par l'atmosphère.",
+      r: "Le sol reçoit 238 W·m⁻² du Soleil et 152 W·m⁻² de l'atmosphère, soit 390 W·m⁻², et il émet 390 W·m⁻² en infrarouge : bilan équilibré. Dans ce modèle le Soleil apporte davantage ; les mesures montrent au contraire que l'atmosphère renvoie environ 333 W·m⁻² vers le sol, plus que le solaire absorbé par le sol (≈ 160 W·m⁻²), car le modèle ignore la convection, l'évaporation et l'absorption du solaire par l'atmosphère.",
     },
     {
       q: "Que devient la température de surface si l'albédo passe à 0,6 (Terre englacée) ? Pourquoi parle-t-on de rétroaction positive ?",

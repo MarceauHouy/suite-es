@@ -54,8 +54,10 @@ export function parseCSV(text: string): ParsedCSV {
   const toNum = (s: string): number | string => {
     const t = s.trim().replace(/[\s  ]/g, "");
     if (t === "") return "";
-    const n = Number(sep === "," ? t : t.replace(",", "."));
-    return Number.isFinite(n) ? n : s.trim();
+    const d = (sep === "," ? t : t.replace(",", ".")).replace(/−/g, "-");
+    // décimal seulement : Number() accepterait aussi 0x1A, 0b101, Infinity…
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(d)) return s.trim();
+    return Number(d);
   };
   const conv = records.map((r) => r.map(toNum));
   const headerIsText = conv.length > 0 && conv[0].some((c) => typeof c === "string" && c !== "");

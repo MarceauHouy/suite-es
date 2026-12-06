@@ -87,7 +87,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const hc = heureCourante(), c = j().consommation[heure], e = ecart(hc, c), nv = niveau(e);
     titreHeure.textContent = `${heure} h – ${heure + 1} h · consommation ${fixed(c, 1)} GW · éolien ${fixed(hc.eolien, 1)} GW · solaire ${fixed(hc.solaire, 1)} GW`;
     jauge.className = `res-jauge ${nv}`;
-    jauge.textContent = nv === "equilibre" ? `Équilibre (écart ${e >= 0 ? "+" : ""}${fixed(e, 1)} GW) : fréquence ≈ 50 Hz` : e > 0 ? `Surproduction de ${fixed(e, 1)} GW : la fréquence monte au-dessus de 50 Hz${nv === "alerte" ? " — ALERTE" : ""}` : `Déficit de ${fixed(-e, 1)} GW : la fréquence baisse sous 50 Hz${nv === "alerte" ? " — ALERTE, risque de délestage" : ""}`;
+    jauge.textContent = nv === "equilibre" ? `Équilibre (écart ${fixed(e, 1).replace(/^−?0,0$/, "0,0").replace(/^(?=[^−])/, "+")} GW) : fréquence ≈ 50 Hz` : e > 0 ? `Surproduction de ${fixed(e, 1)} GW : la fréquence monte au-dessus de 50 Hz${nv === "alerte" ? " — ALERTE" : ""}` : `Déficit de ${fixed(-e, 1)} GW : la fréquence baisse sous 50 Hz${nv === "alerte" ? " — ALERTE, risque de délestage" : ""}`;
     dessinerJeu(hc);
   }
   function valider() {
@@ -197,7 +197,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
       dessinerRotor();
       const ts = linspace(0, 60, 400);
       cSinus.setSeries([{ label: `f = ${fixed(f, 1)} Hz`, x: ts, y: ts.map((t) => Math.sin(2 * Math.PI * f * t / 1000)) }]);
-      cancelAnimationFrame(raf); tPrec = performance.now(); raf = requestAnimationFrame(anime);
+      cancelAnimationFrame(raf); tPrec = performance.now(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) raf = requestAnimationFrame(anime);
     }
     if (onglet !== 2) cancelAnimationFrame(raf);
   }

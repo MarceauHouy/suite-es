@@ -117,13 +117,14 @@ export function montageFluctuation(params: HTMLElement, view: HTMLElement): void
     const ok = d.ic95.compatible;
     resultat.replaceChildren(
       h("p", { html: `Fréquence observée : f = ${fmt(kv, 8)} ÷ ${fmt(nv, 8)} ≈ <strong>${fixed(d.f, 3)}</strong>.` }),
-      h("ul", { html: ligne("Intervalle p₀ ± 1/√n (seconde)", d.seconde.lo, d.seconde.hi, d.seconde.compatible) + ligne("Intervalle p₀ ± 1,96√(p₀(1−p₀)/n)", d.ic95.lo, d.ic95.hi, ok) }),
+      h("ul", { html: ligne("Intervalle p₀ ± 1/√n (seconde)", Math.max(0, d.seconde.lo), Math.min(1, d.seconde.hi), d.seconde.compatible) + ligne("Intervalle p₀ ± 1,96√(p₀(1−p₀)/n)", d.ic95.lo, d.ic95.hi, ok) }),
       note(ok ? "Conclusion : écart compatible avec le hasard" : "Conclusion : hypothèse rejetée au seuil de 5 %",
         ok
           ? "La fréquence est dans l'intervalle : l'écart peut s'expliquer par la fluctuation d'échantillonnage. On ne rejette pas l'hypothèse p = p₀, <em>ce qui ne prouve pas qu'elle est vraie</em>."
           : "La fréquence est hors de l'intervalle : un tel écart n'arrive que dans environ 5 % des échantillons si p = p₀. On rejette l'hypothèse, avec un risque d'environ 5 % de se tromper.",
         ok ? "info" : "warning"),
       h("p", { class: "help", html: `Pour aller plus loin : fourchette de confiance à 95 % de la proportion inconnue, estimée à partir de f (méthode de Wilson) : [${fixed(d.confiance.low, 3)} ; ${fixed(d.confiance.high, 3)}].` }),
+      d.seconde.compatible !== ok ? note("Les deux intervalles ne concluent pas pareil", `L'intervalle de seconde (p₀ ± 1/√n) est plus large et n'est prévu que pour 0,2 ≤ p₀ ≤ 0,8${p0.value < 0.2 || p0.value > 0.8 ? " (ce n'est pas le cas ici)" : ""}. La conclusion ci-dessus repose sur l'intervalle à 95 %.`, "warning") : "",
       d.conditionsOk ? "" : note("Conditions non remplies", "Ces intervalles supposent n ≥ 30, n·p₀ ≥ 5 et n·(1 − p₀) ≥ 5 : la conclusion est ici peu fiable.", "warning"),
     );
   }

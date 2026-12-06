@@ -88,10 +88,10 @@ export const CD_BITRATE = rawBitrate(44_100, 16, 2);
 
 export interface Format { nom: string; perte: boolean; debit: number; detail: string }
 
-/** Formats comparés (débits en bit/s). FLAC : ordre de grandeur, 55 % du débit CD (50 à 60 % selon le morceau). */
+/** Formats comparés (débits en bit/s). FLAC : ordre de grandeur, 55 % du débit CD (50 à 70 % selon le morceau). */
 export const FORMATS: Format[] = [
   { nom: "CD audio (PCM, WAV)", perte: false, debit: CD_BITRATE, detail: "non compressé" },
-  { nom: "FLAC", perte: false, debit: 0.55 * CD_BITRATE, detail: "≈ 50 à 60 % du CD selon le morceau" },
+  { nom: "FLAC", perte: false, debit: 0.55 * CD_BITRATE, detail: "≈ 50 à 70 % du CD selon le morceau" },
   { nom: "MP3 320 kbit/s", perte: true, debit: 320_000, detail: "modèle psychoacoustique" },
   { nom: "MP3 128 kbit/s", perte: true, debit: 128_000, detail: "modèle psychoacoustique" },
 ];

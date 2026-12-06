@@ -51,7 +51,7 @@ const mount: ModuleMount = ({ params, view }) => {
     status.textContent = "Recherche d'EvoLab…";
     const ok = await fetch("./evolab/index.html", { method: "HEAD" }).then((r) => r.ok && (r.headers.get("content-type") ?? "").includes("html")).catch(() => false);
     if (!ok) {
-      status.textContent = "";
+      status.textContent = ""; start.disabled = false;
       intro.append(note("EvoLab n'est pas inclus dans ce build", "Construire EvoLab puis le site : <code>npm run build:evolab</code> puis <code>npm run build</code>.", "warning"));
       return;
     }

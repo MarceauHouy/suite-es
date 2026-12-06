@@ -38,7 +38,7 @@ const mount: ModuleMount = ({ params, view, onCleanup, offline }) => {
   const fondBox = h("div", null, nF.el);
 
   let seed = 2026;
-  const seedIn = numberInput({ label: "Graine du hasard", value: seed, min: 0, max: 999999, digits: 6, onChange: (v) => { seed = Math.round(v); rebuild(); },
+  const seedIn = numberInput({ label: "Graine du hasard", value: seed, min: 0, max: 999999, digits: 6, onChange: (v) => { seed = Math.round(v); seedIn.set(seed); rebuild(); },
     help: "Même graine et mêmes réglages : mêmes tirages (expérience reproductible)." });
   const newDraw = button("Nouveau tirage", () => { seed = randomSeed() % 1000000; seedIn.set(seed); rebuild(); });
 
@@ -173,7 +173,7 @@ const mount: ModuleMount = ({ params, view, onCleanup, offline }) => {
     if (t !== drawnT && (wf.t >= need || now - drawnAt > 150)) { draw(t); drawnAt = now; }
     if (playing || wf.t < need) raf = requestAnimationFrame(frame);
   }
-  onCleanup(() => { cancelAnimationFrame(raf); raf = 0; playing = false; });
+  onCleanup(() => { cancelAnimationFrame(raf); raf = 0; playing = false; [trajChart, fixChart, hetChart, genoChart].forEach((c) => c.destroy()); });
 
   // ---------- dessin ----------
   function draw(t: number): void {

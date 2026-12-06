@@ -64,9 +64,11 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   }
   function update() {
     const jeu = JEUX[JEU.value], d = jeu.donnees;
-    const a0 = Math.max(d.annees[0], Math.min(DEBUT.value, FIN.value - 2)), a1 = Math.min(d.annees[d.annees.length - 1], Math.max(FIN.value, a0 + 2));
-    const dans = d.annees.map((a, i) => [a, d.valeurs[i]] as const).filter(([a]) => a >= a0 && a <= a1);
+    const debut = Math.max(d.annees[0], Math.min(DEBUT.value, FIN.value - 2)), a1 = Math.min(d.annees[d.annees.length - 1], Math.max(FIN.value, debut + 2));
+    const dans = d.annees.map((a, i) => [a, d.valeurs[i]] as const).filter(([a]) => a >= debut && a <= a1);
     const xs = dans.map(([a]) => a), ys = dans.map(([, v]) => v);
+    // origine n = 0 : première donnée de la fenêtre, comme dans les ajustements (données décennales avant 1950)
+    const a0 = xs[0] ?? debut;
     const auto = AUTO.value, m = MOD.value;
     for (const c of [U0, A, R, K]) c.el.hidden = false;
     A.el.hidden = m !== "lineaire"; R.el.hidden = m === "lineaire"; K.el.hidden = m !== "verhulst";
@@ -122,7 +124,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const rows = [...jeu.donnees.annees.map((a, i) => ({ annee: String(a), valeur: jeu.donnees.valeurs[i], type: "observé" })), ...(jeu.onu ? jeu.onu.annees.map((a, i) => ({ annee: String(a), valeur: jeu.onu!.valeurs[i], type: "projection ONU" })) : [])];
     const cols = [{ key: "annee", label: "Année", type: "text" as const, editable: false }, { key: "valeur", label: jeu.unite === "millions" ? "Population" : "Production", unit: jeu.unite, editable: false, digits: 4 }, { key: "type", label: "Nature", type: "text" as const, editable: false }];
     if (table) table.setRows(rows);
-    else table = new DataTable(tableEl, { columns: cols, rows, editableRows: false, importable: false, exportName: "demographie", maxHeight: 520, caption: "" });
+    else table = new DataTable(tableEl, { columns: cols, rows, editableRows: false, importable: false, exportName: "demographie", maxHeight: 520, caption: jeu.nom });
     tableEl.querySelector("caption")?.replaceChildren(`${jeu.nom}. Source : ${jeu.source}.`);
   }
   bornes();

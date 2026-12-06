@@ -49,7 +49,7 @@ const SAISONS = [
 ];
 
 const latTexte = (lat: number) => (lat === 0 ? "0°" : `${fmt(Math.abs(lat), 4)}° ${lat > 0 ? "N" : "S"}`);
-const heureTexte = (t: number) => { const hh = Math.floor(t), mm = Math.round((t - hh) * 60); return `${hh} h ${String(mm).padStart(2, "0")}`; };
+const heureTexte = (t: number) => { const tot = Math.round(t * 60), hh = Math.floor(tot / 60), mm = tot % 60; return `${hh} h ${String(mm).padStart(2, "0")}`; };
 
 const mount: ModuleMount = ({ params, view, onCleanup }) => {
   // ---------- réglages ----------
@@ -130,7 +130,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const hSol = hauteur(lat, d, t), P = puissance(S, hSol, f), Q = qJour(S, lat, j, dist), duree = dureeJour(lat, d);
 
     dateTxt.textContent = `Jour ${j} : ${dateDuJour(j)}${dist ? ` — facteur de distance (d̄/d)² = ${fixed(f, 4)}` : ""}`;
-    rDecl.set(fmt(d, 3), d > 0 ? "Soleil au zénith dans l'hémisphère Nord" : d < 0 ? "Soleil au zénith dans l'hémisphère Sud" : undefined);
+    rDecl.set(fmt(d, 3), d !== 0 ? `à midi, Soleil au zénith à la latitude ${fmt(Math.abs(d), 3)}° ${d > 0 ? "N" : "S"}` : undefined);
     rH.set(fmt(hSol, 3), hSol <= 0 ? "Soleil sous l'horizon" : undefined);
     rP.set(fmt(P, 4));
     rDuree.set(heureTexte(duree), duree === 0 ? "nuit polaire" : duree === 24 ? "jour polaire" : undefined);

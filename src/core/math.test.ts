@@ -95,6 +95,10 @@ describe("CSV et format", () => {
     expect(p.headers).toEqual(["Colonne 1", "Colonne 2"]);
     expect(p.rows).toEqual([[1.5, 2], [3, 4.25]]);
   });
+  it("CSV : seuls les nombres décimaux sont convertis, signe moins typographique accepté", () => {
+    const p = parseCSV("code;v\n0x1A;−2,5\nInfinity;1e3\n");
+    expect(p.rows).toEqual([["0x1A", -2.5], ["Infinity", 1000]]);
+  });
   it("format français", () => {
     expect(fmt(1234.5, 5)).toBe("1 234,5");
     expect(fmtSci(2.898e-3, 4)).toBe("2,898 × 10⁻³");

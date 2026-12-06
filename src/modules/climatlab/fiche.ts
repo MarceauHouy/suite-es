@@ -21,6 +21,7 @@ export default {
     { q: "Dans le scénario SSP1-1.9, la concentration en CO₂ diminue après 2040. Que devient la température ?", r: "Elle se stabilise puis baisse légèrement, lentement, à cause de l'inertie de l'océan qui continue d'absorber de la chaleur." },
   ],
   vigilance: [
+    "Avec toutes les rétroactions, le module affiche une sensibilité de 3,2 °C (somme des valeurs centrales du tableau 7.10) et non 3 °C : la meilleure estimation du GIEC combine plusieurs lignes de preuves. La bande colorée reste la fourchette probable 2,5 à 4 °C.",
     "Seul le CO₂ est pris en compte : ni méthane, ni protoxyde d'azote, ni aérosols. L'accord avec les observations est donc en partie fortuit.",
     "Le forçage est calculé par la formule de Myhre (1998) ; le GIEC AR6 retient 3,93 W/m² pour un doublement (contre 3,71 ici).",
     "Le modèle à deux réservoirs (Held et al. 2010) ne représente ni la variabilité naturelle (El Niño, volcans) ni la géographie.",

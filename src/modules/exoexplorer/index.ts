@@ -77,7 +77,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
         li("Température d'équilibre", v(p.teq, "K")), li("Température de l'étoile", v(p.teff, "K", 4)),
         li("Luminosité de l'étoile", v(L, "L☉")), li("Distance", p.distance === null ? null : `${fmt(p.distance, 3)} pc (${fmt(p.distance * 3.2616, 3)} années-lumière)`),
         li("Flux reçu", S === null ? null : `${fmt(S, 3)} fois celui de la Terre`),
-        li("Zone d'habitabilité", z === null ? "non calculable (données manquantes)" : z ? "dans la zone (prudente)" : "hors de la zone")),
+        li("Zone d'habitabilité", z === null ? "non calculable (données manquantes)" : `${z ? "dans la zone (prudente)" : "hors de la zone"}${p.teff !== null && (p.teff < TEFF_MIN || p.teff > TEFF_MAX) ? ` (T_eff hors du domaine de validité ${TEFF_MIN}–${TEFF_MAX} K : bornes extrapolées)` : ""}`)),
       z ? h("p", { class: "help" }, "Dans la zone ne veut pas dire habitable : il faudrait aussi une surface rocheuse, une atmosphère, de l'eau…") : null);
   };
 

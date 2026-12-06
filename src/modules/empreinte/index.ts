@@ -48,7 +48,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     sankey.replaceChildren(s);
     liste.replaceChildren(...etapes.map((e, i) => {
       const inp = numberInput({ label: `${e.nom} : rendement`, value: Math.round(e.eta * 1000) / 10, min: 1, max: 100, unit: "%", digits: 3, onChange: (v) => { e.eta = Math.min(1, Math.max(0.01, v / 100)); dessinerChaine(); } });
-      const bouger = (d: number) => { const j = i + d; if (j < 0 || j >= etapes.length) return; [etapes[i], etapes[j]] = [etapes[j], etapes[i]]; dessinerChaine(); (liste.children[j]?.querySelector(`button[data-dir="${d}"]`) as HTMLButtonElement | null)?.focus(); };
+      const bouger = (d: number) => { const j = i + d; if (j < 0 || j >= etapes.length) return; [etapes[i], etapes[j]] = [etapes[j], etapes[i]]; dessinerChaine(); (liste.children[j]?.querySelector<HTMLButtonElement>(`button[data-dir="${d}"]:not(:disabled)`) ?? liste.children[j]?.querySelector<HTMLButtonElement>("button:not(:disabled)"))?.focus(); };
       const haut = button("↑", () => bouger(-1), "small", `Monter « ${e.nom} »`), bas = button("↓", () => bouger(1), "small", `Descendre « ${e.nom} »`);
       haut.dataset.dir = "-1"; bas.dataset.dir = "1"; haut.disabled = i === 0; bas.disabled = i === etapes.length - 1;
       return h("li", { class: "emp-etape" }, h("div", null, h("strong", null, e.nom), h("span", { class: "help" }, ` ${e.entree} → ${e.sortie} · ${e.source}`)), inp.el, h("div", { class: "btn-row" }, haut, bas));
@@ -70,7 +70,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const g = intensiteMix(SOURCES_ELEC.map((src, i) => ({ g: src.g, part: parts[i].value })));
     rMix.set(fmt(g, 3)); rKwh.set(fmt(g, 3), "1 000 kWh × g/kWh = kg");
     cSrc.setSeries([{ label: "gCO₂éq/kWh", type: "bars", x: SOURCES_ELEC.map((_, i) => i), y: SOURCES_ELEC.map((s) => s.g), color: PALETTE[1] }]);
-    cSrc.setAnnotations({ hlines: [{ y: g, label: `mix : ${fmt(g, 3)} g/kWh` }] });
+    cSrc.setAnnotations({ hlines: g > 0 ? [{ y: g, label: `mix : ${fmt(g, 3)} g/kWh` }] : [] });
   }
 
   // ---------- 3. empreinte ----------

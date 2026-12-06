@@ -48,8 +48,8 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const run = (sc: Scenario, ll: number) => { const T = simuler(ANS.map((a) => forcage(co2(a, sc))), ll, opt); const m = ref(T); return T.map((x) => x - m); };
     const courbes = SCENARIOS.map((sc) => ({ sc, T: run(sc, l) }));
     const sel = courbes.find((c) => c.sc === s)!.T;
-    // fourchette probable : sensibilité multipliée par 2,5/3 et 4/3 (ECS 2,5 à 4 °C autour de 3)
-    const bas = run(s, (l * 3) / 2.5), haut = run(s, (l * 3) / 4);
+    // fourchette probable du GIEC, en absolu : λ tel que l'ECS vaille 2,5 °C puis 4 °C (indépendant des rétroactions cochées)
+    const bas = run(s, F2X / 2.5), haut = run(s, F2X / 4);
     cT.setSeries([
       { label: "HadCRUT5, intervalle à 95 %", type: "band", x: HADCRUT.annees, y: HADCRUT.bas, y2: HADCRUT.haut, color: "#555", opacity: 0.25, legend: false },
       { label: "Observations (HadCRUT5)", x: HADCRUT.annees, y: HADCRUT.anomalie, color: "#000", width: 1.5, dash: [] },

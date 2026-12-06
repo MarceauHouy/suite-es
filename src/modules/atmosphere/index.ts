@@ -39,10 +39,12 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     if (choisi.ma > t0) choisi = EXTINCTIONS[2];
     const x = (ma: number) => 10 + ((t0 - ma) / t0) * (W - 20);
     const s = svg("svg", { viewBox: `0 0 ${W} 170`, width: "100%", role: "group", "aria-label": "Frise chronologique ; les événements sont des boutons" });
+    // texte blanc sur les couleurs ICS sombres (contraste AA) ; luminance relative WCAG
+    const sombre = (hex: string) => { const [r, g, b] = [1, 3, 5].map((k) => { const c = parseInt(hex.slice(k, k + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.18; };
     const rang = (ints: typeof EONS, y: number, hgt: number) => ints.filter((i) => i.fin < t0).forEach((i) => {
       const x1 = x(Math.min(i.debut, t0)), x2 = x(i.fin);
       s.append(svg("rect", { x: x1, y, width: x2 - x1, height: hgt, fill: i.couleur, stroke: "#fff" }));
-      if (x2 - x1 > i.nom.length * fs * 0.55) s.append(svg("text", { x: (x1 + x2) / 2, y: y + hgt / 2 + fs / 3, "text-anchor": "middle", "font-size": fs }, i.nom));
+      if (x2 - x1 > i.nom.length * fs * 0.55) s.append(svg("text", { x: (x1 + x2) / 2, y: y + hgt / 2 + fs / 3, "text-anchor": "middle", "font-size": fs, fill: sombre(i.couleur) ? "#fff" : "#000" }, i.nom));
     });
     rang(EONS, 10, 28); rang(ERES, 40, 24);
     const pas = phan ? 100 : 500;
@@ -126,7 +128,9 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     // fraction transmise par bande (sur la grille 2 nm ; pour les UV-C, spectre hors atmosphère supposé plat faute de données sous 280 nm)
     const frac = (a: number, b: number) => { const ls = O3.lambda.filter((l) => l >= a && l < b); return ls.reduce((s, l) => s + transmission(sig(l), du, z), 0) / ls.length; };
     const pct = (f: number) => (f < 1e-4 ? "< 0,01 %" : `${fmt(100 * f, 3)} %`);
-    rUVC.set(pct(frac(200, 280))); rUVB.set(pct(frac(280, 316))); rUVA.set(pct(frac(316, 401)), "absorption par l'ozone seule");
+    // UV-B et UV-A : moyenne pondérée par l'éclairement solaire hors atmosphère (sinon on surestime la part transmise)
+    const fracSoleil = (a: number, b: number) => { let num = 0, den = 0; SOLEIL.lambda.forEach((l, i) => { if (l >= a && l < b) { num += transmission(sig(l), du, z) * SOLEIL.sommet[i]; den += SOLEIL.sommet[i]; } }); return num / den; };
+    rUVC.set(pct(frac(200, 280)), "ozone seul ; sous 242 nm, le dioxygène arrête aussi les UV-C"); rUVB.set(pct(fracSoleil(280, 316)), "pondéré par le spectre solaire"); rUVA.set(pct(fracSoleil(316, 401)), "absorption par l'ozone seule");
   }
   function update() {
     groupes.forEach((g, i) => { g.hidden = i !== onglet; });

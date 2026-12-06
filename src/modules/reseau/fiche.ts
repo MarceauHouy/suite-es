@@ -9,7 +9,7 @@ export default {
   ],
   prerequis: ["Loi d'Ohm, puissance électrique P = U·I, effet Joule (classe de première, spécialité ou tronc commun)."],
   deroule: [
-    { duree: "7 min", etape: "Onglet Transport : 1 GW sur 100 km d'aluminium. Comparer les pertes à 20 kV, 63 kV, 400 kV. Faire retrouver le facteur 4 quand on divise U par 2." },
+    { duree: "7 min", etape: "Onglet Transport : 100 MW sur 100 km d'aluminium (section 500 mm²). Comparer les pertes à 63 kV, 225 kV et 400 kV (environ 13 %, 1 % et 0,3 %). Faire constater que les pertes varient comme 1/U² : (400/225)² ≈ 3,2. Montrer qu'1 GW à 63 kV est impossible (pertes supérieures à P)." },
     { duree: "13 min", etape: "Onglet Équilibrer le réseau, par binômes : jouer la journée d'hiver (environ 5 min), puis l'été avec le parc éolien et solaire × 3. Comparer les bilans (écart, CO₂, alertes)." },
     { duree: "5 min", etape: "Mise en commun : rôle du nucléaire (base), de l'hydraulique et du gaz (pointe), problème du surplus solaire de midi en été, intérêt du stockage malgré ses pertes." },
     { duree: "5 min", etape: "Onglet Alternateur : relier la vitesse de rotation et le nombre de pôles à 50 Hz ; chaîne énergétique d'une centrale." },

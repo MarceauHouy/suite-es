@@ -55,7 +55,11 @@ export function slider(o: SliderOptions): Control<number> {
   return {
     el,
     get value() { return value; },
-    set(v, notify = false) { value = v; range.value = String(toPos(v)); num.value = fmtV(v); if (notify) emit(true); },
+    set(v, notify = false) {
+      value = Math.min(o.max, Math.max(o.min, v)); // la valeur ne doit jamais diverger de ce qu'affiche le curseur
+      range.value = String(toPos(value)); num.value = fmtV(value); range.setAttribute("aria-valuetext", `${fmtV(value)} ${o.unit ?? ""}`);
+      if (notify) emit(true);
+    },
     setDisabled(d) { range.disabled = d; num.disabled = d; el.classList.toggle("disabled", d); },
   };
 }

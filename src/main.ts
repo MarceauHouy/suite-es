@@ -13,7 +13,9 @@ async function route() {
   const my = ++seq;
   leave?.(); leave = undefined;
   document.querySelectorAll("dialog").forEach((d) => d.close());
-  const id = decodeURIComponent(location.hash.replace(/^#\/?/, "").split(/[/?]/)[0]);
+  const brut = location.hash.replace(/^#\/?/, "").split(/[/?]/)[0];
+  let id = "";
+  try { id = decodeURIComponent(brut); } catch { /* hash mal formé (#/%) : retour à l'accueil */ }
   const meta = id ? getModule(id) : undefined;
   window.scrollTo(0, 0);
   if (!meta) { renderLauncher(app, id ? `Module « ${id} » introuvable.` : undefined); return; }

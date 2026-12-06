@@ -127,7 +127,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
       sx.push((k / fs - t0) * 1000); sy.push(v); qy.push(vq); ey.push(vq - v);
     }
     // prolonge le dernier palier jusqu'au bord de la fenêtre
-    const stepX = [...sx, win * 1000], stepY = [...qy, qy[qy.length - 1]];
+    const stepX = qy.length ? [...sx, win * 1000] : [], stepY = qy.length ? [...qy, qy[qy.length - 1]] : []; // fenêtre plus courte que Te : aucun échantillon
 
     const series: Parameters<Chart["setSeries"]>[0] = [
       { label: isFile ? "Son du fichier (référence)" : "Signal analogique", x: xs, y: ys, width: 2 },

@@ -152,7 +152,8 @@ export function mountSimulation(params: HTMLElement, view: HTMLElement, onCleanu
     const ci = Math.floor(cursorT / dt.value + 1e-9);
     rCurRun.set(ci <= k ? fmt(n[ci], 6) : "—", ci <= k ? `à t = ${fmt(t[ci], 4)}\u00a0s` : "pas encore simulé");
     rCurModel.set(fmt(modelN(n0, cursorT, Tv), 4), `${fmt(cursorT / Tv, 3)} demi-vie(s) : N₀/${fmt(2 ** (cursorT / Tv), 3)}`);
-    if (extras.length) {
+    if (extras.length && ci > k) rCurSpread.set("—", "pas encore simulé");
+    else if (extras.length) {
       const vals = [run, ...extras].map((r) => r.n[ci]);
       rCurSpread.set(`${fmt(Math.min(...vals), 6)} – ${fmt(Math.max(...vals), 6)}`, `${vals.length} tirages`);
     } else rCurSpread.set("—", "ajouter des tirages");

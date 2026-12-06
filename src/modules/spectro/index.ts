@@ -53,14 +53,14 @@ const mount: ModuleMount = ({ params, view, onCleanup, offline }) => {
   const micBtn = button("Activer le micro", async () => {
     if (engine.source === "mic") { stopSource(); return; }
     say("Demande d'accès au micro…");
-    try { await engine.startMic(offline); micBtn.textContent = "Couper le micro"; say("Micro actif : faites un son près de l'appareil."); }
+    try { await engine.startMic(offline); if ((engine.source as string | null) !== "mic") return; micBtn.textContent = "Couper le micro"; say("Micro actif : faites un son près de l'appareil."); }
     catch (e) { say((e as Error).message, true); }
   }, "primary");
   const fileBtn = button("Importer un fichier audio…", async () => {
     const file = await pickFile("audio/*,.wav,.mp3,.ogg");
     if (!file) return;
     say(`Décodage de « ${file.name} »…`);
-    try { const d = await engine.startFile(file); fileStop.disabled = false; say(`« ${file.name} » (${fmt(d, 3)} s) lu en boucle.`); }
+    try { const d = await engine.startFile(file); if ((engine.source as string | null) !== "file") return; fileStop.disabled = false; say(`« ${file.name} » (${fmt(d, 3)} s) lu en boucle.`); }
     catch (e) { say((e as Error).message, true); }
   }, "primary");
   const fileStop = button("Arrêter la lecture", () => stopSource());
@@ -197,7 +197,7 @@ const mount: ModuleMount = ({ params, view, onCleanup, offline }) => {
     const kmax = Math.floor(fmax / binHz);
     let peak = -Infinity;
     for (let k = 1; k <= kmax; k++) peak = Math.max(peak, fd[k]);
-    const toY = (d: number) => (db ? Math.max(d, -200) : 10 ** ((d - peak) / 20));
+    const toY = (d: number) => (db ? Math.max(d, -200) : Number.isFinite(d) && Number.isFinite(peak) ? 10 ** ((d - peak) / 20) : 0); // silence exact : −∞ partout
     const x: number[] = [], y: number[] = [];
     for (let k = 1; k <= kmax; k++) { x.push(k * binHz); y.push(toY(fd[k])); }
     spectrum.setSeries([{ label: "Spectre", x, y, width: 1.5 }]);

@@ -41,7 +41,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     onChange: (v) => { showEl(nSlider.el, v === "choisi"); newPopulation(); } });
   const nSlider = slider({ label: "N choisi", min: 50, max: 2000, step: 10, value: 500, unit: "individus", onChange: newPopulation });
   showEl(nSlider.el, false);
-  const seedIn = numberInput({ label: "Graine du hasard", value: seed, min: 0, max: 999_999, digits: 6, onChange: (v) => { seed = Math.round(v); newPopulation(); },
+  const seedIn = numberInput({ label: "Graine du hasard", value: seed, min: 0, max: 999_999, digits: 6, onChange: (v) => { seed = Math.round(v); seedIn.set(seed); newPopulation(); },
     help: "Même graine ⇒ même N et mêmes tirages : toute la classe peut refaire la même expérience." });
   const reveal = toggle({ label: "Révéler N", value: false, onChange: () => { showGuided(); showReps(); } });
   const mS = slider({ label: "Première capture M", min: 5, max: 500, step: 5, value: 100, unit: "individus", onChange: () => paramsChanged(false) });

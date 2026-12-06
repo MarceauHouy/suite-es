@@ -11,6 +11,9 @@ export class AudioEngine {
   private osc: OscillatorNode | null = null;
   private node: AudioNode | null = null;
   private stream: MediaStream | null = null;
+  /** Incrémenté à chaque arrêt : une demande (micro, fichier) devenue obsolète pendant son await est abandonnée. */
+  private gen = 0;
+  private closed = false;
   source: SourceKind | null = null;
 
   /** Le contexte n'est créé qu'au premier clic (politique d'autoplay des navigateurs). */
@@ -66,6 +69,7 @@ export class AudioEngine {
         ? "Le micro n'est pas accessible depuis le fichier hors ligne (file://) dans ce navigateur."
         : "Le micro n'est accessible que sur une page sécurisée (https:// ou localhost).") + repli);
     }
+    const my = this.gen;
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
@@ -79,6 +83,7 @@ export class AudioEngine {
             ? "Le micro est déjà utilisé par une autre application."
             : `Le micro n'a pas pu être activé (${name || "erreur inconnue"}).`) + repli, { cause: e });
     }
+    if (my !== this.gen || this.closed) { for (const t of stream.getTracks()) t.stop(); return; }
     const ctx = this.ensure();
     this.stream = stream;
     this.node = ctx.createMediaStreamSource(stream);
@@ -89,10 +94,12 @@ export class AudioEngine {
   /** Fichier audio lu en boucle. Lève une Error si le navigateur ne sait pas le décoder. */
   async startFile(file: File): Promise<number> {
     this.stop();
+    const my = this.gen;
     const ctx = this.ensure();
     let buffer: AudioBuffer;
     try { buffer = await ctx.decodeAudioData(await file.arrayBuffer()); }
     catch (e) { throw new Error(`Impossible de lire « ${file.name} » : format audio non pris en charge par ce navigateur (essayez wav, mp3 ou ogg).`, { cause: e }); }
+    if (my !== this.gen || this.closed || ctx !== this.ctx) return 0;
     const src = ctx.createBufferSource();
     src.buffer = buffer;
     src.loop = true;
@@ -105,6 +112,7 @@ export class AudioEngine {
   }
 
   stop(): void {
+    this.gen++;
     this.osc?.stop(); this.osc?.disconnect(); this.osc = null;
     if (this.node instanceof AudioBufferSourceNode) this.node.stop();
     this.node?.disconnect(); this.node = null;
@@ -128,6 +136,7 @@ export class AudioEngine {
   }
 
   close(): void {
+    this.closed = true;
     this.stop();
     void this.ctx?.close();
     this.ctx = null;

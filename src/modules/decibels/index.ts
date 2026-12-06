@@ -25,9 +25,9 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
 
   // ---------- 2. risques ----------
   const expos = [
-    { L: slider({ label: "Activité 1 : niveau", min: 60, max: 120, step: 1, value: 95, unit: "dB(A)", format: (v) => fixed(v, 0), onInput: update }), h: slider({ label: "durée", min: 0, max: 8, step: 0.25, value: 2, unit: "h", format: (v) => fixed(v, 2), onInput: update }) },
-    { L: slider({ label: "Activité 2 : niveau", min: 60, max: 120, step: 1, value: 80, unit: "dB(A)", format: (v) => fixed(v, 0), onInput: update }), h: slider({ label: "durée", min: 0, max: 8, step: 0.25, value: 1, unit: "h", format: (v) => fixed(v, 2), onInput: update }) },
-    { L: slider({ label: "Activité 3 : niveau", min: 60, max: 120, step: 1, value: 70, unit: "dB(A)", format: (v) => fixed(v, 0), onInput: update }), h: slider({ label: "durée", min: 0, max: 8, step: 0.25, value: 0, unit: "h", format: (v) => fixed(v, 2), onInput: update }) },
+    { L: slider({ label: "Activité 1 : niveau", min: 60, max: 120, step: 1, value: 95, unit: "dB(A)", format: (v) => fixed(v, 0), onInput: update }), h: slider({ label: "Activité 1 : durée", min: 0, max: 8, step: 0.25, value: 2, unit: "h", format: (v) => fixed(v, 2), onInput: update }) },
+    { L: slider({ label: "Activité 2 : niveau", min: 60, max: 120, step: 1, value: 80, unit: "dB(A)", format: (v) => fixed(v, 0), onInput: update }), h: slider({ label: "Activité 2 : durée", min: 0, max: 8, step: 0.25, value: 1, unit: "h", format: (v) => fixed(v, 2), onInput: update }) },
+    { L: slider({ label: "Activité 3 : niveau", min: 60, max: 120, step: 1, value: 70, unit: "dB(A)", format: (v) => fixed(v, 0), onInput: update }), h: slider({ label: "Activité 3 : durée", min: 0, max: 8, step: 0.25, value: 0, unit: "h", format: (v) => fixed(v, 2), onInput: update }) },
   ];
   const presets: [string, number, number][] = [["Baladeur fort (95 dB, 2 h)", 95, 2], ["Concert (105 dB, 3 h)", 105, 3], ["Cantine (85 dB, 1 h)", 85, 1]];
   const gRisk = group("Ma journée sonore", ...expos.flatMap((e) => [e.L.el, e.h.el]),
@@ -69,7 +69,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   // vue 2
   const rDose = readout("Dose journalière"), rLex = readout("Niveau équivalent sur 8 h L_EX,8h", "dB(A)"), rAdm = readout("Durée admissible au niveau de l'activité 1");
   const alerte = h("div");
-  const cDur = new Chart(h("div"), { x: { label: "Niveau", unit: "dB(A)", min: 75, max: 120 }, y: { label: "Durée admissible par jour", unit: "h", log: true, min: 0.01, max: 24 }, title: "Règle d'égale énergie : 8 h à 80 dB(A), durée divisée par 2 tous les 3 dB", exportName: "duree-admissible", height: 300 });
+  const cDur = new Chart(h("div"), { x: { label: "Niveau", unit: "dB(A)", min: 60, max: 120 }, y: { label: "Durée admissible par jour", unit: "h", log: true, min: 0.0005, max: 24 }, title: "Règle d'égale énergie : 8 h à 80 dB(A), durée divisée par 2 tous les 3 dB", exportName: "duree-admissible", height: 300 });
   t2.append(h("div", { class: "readouts" }, rDose.el, rLex.el, rAdm.el), alerte, cDur.el,
     note("Code du travail (art. R4431-2)", `Valeurs d'exposition sur une journée de 8 h : ${CODE_TRAVAIL.inferieure.lex} dB(A), valeur inférieure déclenchant l'action (protections mises à disposition, information) ; ${CODE_TRAVAIL.superieure.lex} dB(A), valeur supérieure (port des protections obligatoire) ; ${CODE_TRAVAIL.limite.lex} dB(A), valeur limite à ne jamais dépasser, protections comprises. Niveaux de crête : ${CODE_TRAVAIL.inferieure.crete}, ${CODE_TRAVAIL.superieure.crete} et ${CODE_TRAVAIL.limite.crete} dB(C).`),
     note("Concerts et discothèques", `Le code de la santé publique (art. R1336-1, décret de 2017) limite le niveau dans les lieux diffusant des sons amplifiés à ${LIEUX_MUSICAUX.dBA} dB(A) et ${LIEUX_MUSICAUX.dBC} dB(C) en moyenne sur 15 minutes (${LIEUX_MUSICAUX.enfantsDBA} dB(A) et ${LIEUX_MUSICAUX.enfantsDBC} dB(C) pour les spectacles destinés aux enfants de moins de 6 ans). À 102 dB(A), la dose journalière est atteinte en moins de 3 minutes : d'où les zones de repos auditif et les bouchons distribués.`, "warning"));

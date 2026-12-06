@@ -36,8 +36,9 @@ export function construireExperience(id: IdExperience, r: ReglagesExperience): E
     // dé truqué : le 6 sort avec la probabilité 0,3 et les autres faces avec 0,14
     case "de-truque": return { issues: ["1", "2", "3", "4", "5", "6"], probas: [0.14, 0.14, 0.14, 0.14, 0.14, 0.3], suivie: 5 };
     case "urne": {
-      const tot = r.urne[0] + r.urne[1] + r.urne[2] || 1;
-      return { issues: ["Rouge", "Verte", "Bleue"], probas: r.urne.map((k) => k / tot), suivie: 0 };
+      const u = r.urne[0] + r.urne[1] + r.urne[2] > 0 ? r.urne : [1, 0, 0]; // urne vide : on garde au moins une boule
+      const tot = u[0] + u[1] + u[2];
+      return { issues: ["Rouge", "Verte", "Bleue"], probas: u.map((k) => k / tot), suivie: 0 };
     }
     case "naissance": {
       const pf = r.naissance === "egal" ? 0.5 : P_FILLE_REEL;

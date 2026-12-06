@@ -11,6 +11,9 @@ import "./phylo.css";
 const copie = (m: Matrice): Matrice => ({ taxons: [...m.taxons], caracteres: [...m.caracteres], etats: m.etats.map((l) => [...l]), externe: m.externe });
 const SYMB = (e: 0 | 1 | null) => (e === null ? "?" : String(e));
 
+/** Les noms sont saisis librement et note() rend du HTML. */
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 const mount: ModuleMount = ({ params, view, onCleanup }) => {
   let m = copie(JEUX[0].matrice);
   let res: Resultat = parcimonie(m);
@@ -44,13 +47,13 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const ligneTete = h("tr", null, h("th", { scope: "col" }, "Taxon"),
       ...m.caracteres.map((c, j) => {
         const inp = h("input", { type: "text", value: c, "aria-label": `Nom du caractère ${j + 1}`, class: "phylo-nom" }) as HTMLInputElement;
-        inp.addEventListener("change", () => { m.caracteres[j] = inp.value.trim() || `Caractère ${j + 1}`; majVue(); });
+        inp.addEventListener("change", () => { m.caracteres[j] = inp.value.trim() || `Caractère ${j + 1}`; setTimeout(majVue); }); // après le déplacement du focus (Tab)
         const sup = h("button", { type: "button", class: "btn btn-small", title: `Supprimer le caractère ${j + 1}`, "aria-label": `Supprimer le caractère ${j + 1}`, onclick: () => { if (m.caracteres.length <= 1) return; m.caracteres.splice(j, 1); m.etats.forEach((l) => l.splice(j, 1)); toutRecalculer(); } }, "×");
         return h("th", { scope: "col" }, h("span", { class: "phylo-num" }, String(j + 1)), inp, sup);
       }), h("th", null, h("span", { class: "sr-only" }, "Actions")));
     const lignes = m.taxons.map((t, i) => {
       const inp = h("input", { type: "text", value: t, "aria-label": `Nom du taxon ${i + 1}`, class: "phylo-nom" }) as HTMLInputElement;
-      inp.addEventListener("change", () => { m.taxons[i] = inp.value.trim() || `Taxon ${i + 1}`; toutRecalculer(); });
+      inp.addEventListener("change", () => { m.taxons[i] = inp.value.trim() || `Taxon ${i + 1}`; setTimeout(toutRecalculer); });
       return h("tr", { class: i === m.externe ? "phylo-externe" : "" }, h("th", { scope: "row" }, inp),
         ...m.etats[i].map((e, j) => h("td", null, h("button", { type: "button", class: `phylo-cell etat-${SYMB(e)}`, "aria-label": `${m.taxons[i]}, ${m.caracteres[j]} : ${e === null ? "inconnu" : e === 1 ? "dérivé" : "ancestral"}`,
           onclick: () => { m.etats[i][j] = e === 0 ? 1 : e === 1 ? null : 0; toutRecalculer(); requestAnimationFrame(() => (zoneMat.querySelector(`[data-c="${i}-${j}"]`) as HTMLElement | null)?.focus()); }, "data-c": `${i}-${j}` }, SYMB(e)))),
@@ -61,7 +64,12 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
           toutRecalculer();
         } }, "×")));
     });
+    // garder le focus clavier : la matrice est reconstruite, l'élément focalisé est retrouvé par son libellé
+    const act = document.activeElement as HTMLElement | null, lab = act && zoneMat.contains(act) ? act.getAttribute("aria-label") : null;
     zoneMat.replaceChildren(h("div", { class: "table-scroll" }, h("table", { class: "data-table phylo-matrice" }, h("thead", null, ligneTete), h("tbody", null, ...lignes))));
+    const dc = act?.dataset.c;
+    if (dc) zoneMat.querySelector<HTMLElement>(`[data-c="${dc}"]`)?.focus();
+    else if (lab) zoneMat.querySelector<HTMLElement>(`[aria-label="${CSS.escape(lab)}"]`)?.focus();
     const n = m.taxons.length;
     document.getElementById("phylo-taille")!.textContent = `${n} taxons : ${nombreArbres(n).toLocaleString("fr-FR")} arbres possibles. ${n <= MAX_EXHAUSTIF ? "Ils sont tous examinés." : `Au-delà de ${MAX_EXHAUSTIF} taxons, recherche heuristique (l'arbre optimal n'est pas garanti).`} Il faut au moins 4 taxons.`;
   }
@@ -129,7 +137,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
       const etats = placerCaracteres(m, a).get(cle(mrca))!.etats;
       const derives = m.caracteres.filter((_, j) => etats[j] === 1);
       infoMrca.replaceChildren(note(`Plus proche ancêtre commun de ${m.taxons[x]} et ${m.taxons[y]} (point bleu)`,
-        `Il est l'ancêtre du groupe : ${feuilles(mrca).map((i) => m.taxons[i]).join(", ")}. Caractères dérivés qu'il possédait (reconstruits) : ${derives.length ? derives.join(" ; ") : "aucun"}.`));
+        `Il est l'ancêtre du groupe : ${esc(feuilles(mrca).map((i) => m.taxons[i]).join(", "))}. Caractères dérivés qu'il possédait (reconstruits) : ${derives.length ? esc(derives.join(" ; ")) : "aucun"}.`));
     } else infoMrca.replaceChildren();
   }
 

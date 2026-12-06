@@ -27,8 +27,8 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   const mode = segmented<"angle" | "gnomon">({ label: "Mesure à Alexandrie", value: "angle", options: [{ value: "angle", label: "Angle mesuré" }, { value: "gnomon", label: "Gnomon et ombre" }], onChange: update });
   const ALPHA = slider({ label: "Angle des rayons avec la verticale α", min: 1, max: 30, step: 0.1, value: 7.2, unit: "°", format: (v) => fixed(v, 1), onInput: update });
   const GNOMON = numberInput({ label: "Hauteur du gnomon", value: 1, min: 0.01, unit: "m", onChange: update });
-  const OMBRE = numberInput({ label: "Longueur de l'ombre", value: 0.126, min: 0, unit: "m", onChange: update, digits: 3 });
-  const unite = segmented<"stades" | "km">({ label: "Distance Syène – Alexandrie en", value: "stades", options: [{ value: "stades", label: "stades" }, { value: "km", label: "km (mes mesures)" }], onChange: update });
+  const OMBRE = numberInput({ label: "Longueur de l'ombre", value: 0.126, min: 0.001, unit: "m", onChange: update, digits: 3 });
+  const unite = segmented<"stades" | "km">({ label: "Distance Syène – Alexandrie en", value: "stades", options: [{ value: "stades", label: "stades" }, { value: "km", label: "km (mes mesures)" }], onChange: (u) => { DIST.set(u === "km" ? 787.5 : 5000); update(); } });
   const DIST = numberInput({ label: "Distance", value: 5000, min: 1, onChange: update });
   const stade = segmented<"egyptien" | "attique">({ label: "Longueur du stade", value: "egyptien", options: [{ value: "egyptien", label: "157,5 m" }, { value: "attique", label: "185 m" }], onChange: update });
   const gEra = group("Expérience d'Ératosthène", mode.el, ALPHA.el, GNOMON.el, OMBRE.el, unite.el, DIST.el, stade.el);
@@ -102,7 +102,6 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
       "Pour définir le mètre comme la dix-millionième partie du quart du méridien terrestre, Jean-Baptiste Delambre (de Dunkerque à Rodez) et Pierre Méchain (de Rodez à Barcelone) mesurent par triangulation l'arc de méridien Dunkerque – Barcelone, environ 9,7° de latitude et 1 075 km. " +
       "Les angles sont mesurés au cercle répétiteur de Borda ; deux bases sont mesurées au sol, près de Melun et de Perpignan, la seconde servant de contrôle. Le mètre étalon en platine est déposé aux Archives en 1799."));
 
-  const rng = createRng(2026);
 
   function update() {
     if (onglet === 0) {
@@ -137,6 +136,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
       }
       const n = NTRI.value, sigma = SIGMA.value / 3600;
       const e = erreurChaine(n, sigma);
+      const rng = createRng(2026); // même tirage à chaque mise à jour : le contrôle ne doit pas sautiller
       const mc = std(Array.from({ length: 500 }, () => chaine(1, n, () => rng.normal(0, sigma)) - 1));
       rErr.set(`${fmt(e * 1e6, 3)} ppm`, `σ·√(2n/3) ; sur 1 000 km : ± ${fmt(e * 1e6, 3)} m`);
       rErrMC.set(`${fmt(mc * 1e6, 3)} ppm`, "écart-type de 500 chaînes simulées");

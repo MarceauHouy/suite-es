@@ -18,7 +18,7 @@ const MAX_LIGNES = 5000;
 interface Etat { noms: Record<Col, string>; unites: Record<Col, string>; rows: Row[] }
 const DEFAUT: Etat = { noms: { x: "t", y1: "y1", y2: "y2" }, unites: { x: "s", y1: "", y2: "" }, rows: [] };
 function charger(): Etat {
-  try { const s = localStorage.getItem(CLE); if (s) { const e = JSON.parse(s) as Etat; if (e?.noms && Array.isArray(e.rows)) return e; } } catch { /* stockage indisponible ou données illisibles */ }
+  try { const s = localStorage.getItem(CLE); if (s) { const e = JSON.parse(s) as Etat; if (e?.noms && Array.isArray(e.rows)) return { noms: { ...DEFAUT.noms, ...e.noms }, unites: { ...DEFAUT.unites, ...e.unites }, rows: e.rows.filter((r) => r && typeof r.x === "number") }; } } catch { /* stockage indisponible ou données illisibles */ }
   return structuredClone(DEFAUT);
 }
 function sauver(e: Etat) { try { localStorage.setItem(CLE, JSON.stringify(e)); } catch { /* quota dépassé ou stockage interdit : on continue sans sauvegarde */ } }
@@ -124,7 +124,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   // ---------- acquisition ----------
   let acquisition = false, t0 = 0, minuterie = 0;
   let ctx: AudioContext | null = null, flux: MediaStream | null = null, analyseur: AnalyserNode | null = null;
-  let port: SerialPortLike | null = null, lecteur: ReadableStreamDefaultReader<string> | null = null;
+  let port: SerialPortLike | null = null, lecteur: ReadableStreamDefaultReader<string> | null = null, finPipe: Promise<void> | null = null;
 
   function ajouter(r: Row) {
     if (etat.rows.length >= MAX_LIGNES) { arreter(); etatAcq.textContent = `Limite de ${MAX_LIGNES} mesures atteinte.`; return; }
@@ -133,10 +133,11 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   const temps = () => Math.round((performance.now() - t0) / 10) / 100;
 
   async function demarrer() {
+    btnAcq.disabled = true; // pas de second démarrage pendant la demande d'autorisation
     try {
       if (source.value === "micro") {
         flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-        ctx = new AudioContext(); analyseur = ctx.createAnalyser(); analyseur.fftSize = 8192;
+        ctx = new AudioContext(); void ctx.resume(); analyseur = ctx.createAnalyser(); analyseur.fftSize = 8192;
         ctx.createMediaStreamSource(flux).connect(analyseur);
         const buf = new Float32Array(analyseur.fftSize), spec = new Float32Array(analyseur.frequencyBinCount);
         t0 = performance.now();
@@ -153,7 +154,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
         port = await serial.requestPort();
         await port.open({ baudRate: Number(DEBIT.value) });
         const decodeur = new TextDecoderStream();
-        void port.readable!.pipeTo(decodeur.writable).catch(() => undefined);
+        finPipe = port.readable!.pipeTo(decodeur.writable).catch(() => undefined);
         lecteur = decodeur.readable.getReader();
         t0 = performance.now();
         void lireSerie();
@@ -162,7 +163,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     } catch (e) {
       etatAcq.textContent = `Impossible de démarrer : ${(e as Error).message || e}. Vérifier l'autorisation du navigateur.`;
       arreter();
-    }
+    } finally { btnAcq.disabled = false; }
   }
 
   async function lireSerie() {
@@ -191,8 +192,9 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     clearInterval(minuterie);
     flux?.getTracks().forEach((t) => t.stop()); flux = null;
     void ctx?.close(); ctx = null; analyseur = null;
-    const l = lecteur; lecteur = null;
-    void l?.cancel().catch(() => undefined).then(() => port?.close()).catch(() => undefined).then(() => { port = null; });
+    // le port ne se ferme qu'une fois le pipe terminé (sinon « locked stream » et port resté ouvert)
+    const l = lecteur, p = port, fin = finPipe; lecteur = null; port = null; finPipe = null;
+    void l?.cancel().catch(() => undefined).then(() => fin).then(() => p?.close()).catch(() => undefined);
   }
   onCleanup(() => { arreter(); graphe.destroy(); gModele.destroy(); gResidus.destroy(); gHist.destroy(); });
 
@@ -230,6 +232,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
           f = fit.f; rEq.set(fit.equation); rR2.set(fmt(fit.r2, 4), modele.value === "exp" && ys.some((v) => v <= 0) ? "valeurs ≤ 0 ignorées" : undefined);
         }
       } else { rEq.set("—", modele.value === "aucun" ? "choisir un modèle" : "pas assez de points"); rR2.set("—"); }
+      if (f && !xs.every((t) => Number.isFinite(f!(t)))) { f = null; rEq.set("—", "ajustement impossible (abscisses toutes identiques, ou moins de 2 valeurs > 0 pour l'exponentielle)"); rR2.set("—"); }
       if (f) {
         const lo = Math.min(...xs), hi = Math.max(...xs), ts = linspace(modele.value === "prop" ? Math.min(0, lo) : lo, hi, 200);
         gModele.setSeries([...series, { label: "Modèle", x: ts, y: ts.map(f) }]);
