@@ -5,6 +5,7 @@ export default {
   numero: 18,
   nom: "Dérive & Hardy-Weinberg",
   resume: "Dérive génétique, sélection et équilibre de Hardy-Weinberg dans des populations simulées (moteur EvoLab).",
+  question: "Le hasard peut-il faire disparaître un gène d'une population ?",
   niveau: "terminale",
   theme: "Thème 3 · Une histoire du vivant",
   ordreTheme: 3,

@@ -11,6 +11,7 @@ src/modules/<id>/
   meta.ts       fiche d'identité (lue par le launcher et le routeur) — obligatoire
   index.ts      point d'entrée, chargé à la demande — obligatoire
   fiche.ts      fiche prof — obligatoire
+  guide.ts      mode d'emploi de l'élève — obligatoire
   *.ts          code du module (modèle, vues…)
   *.test.ts     tests unitaires (vitest)
   data/…        données embarquées (CSV/JSON/TS), avec leur source
@@ -28,6 +29,7 @@ export default {
   numero: 1,                       // numéro dans la liste d'origine
   nom: "Demi-Vie",
   resume: "Désintégrations aléatoires, décroissance radioactive et datation.",
+  question: "Peut-on prévoir quand un noyau radioactif va se désintégrer ?", // accroche pour l'élève
   niveau: "premiere",              // "premiere" | "terminale"
   theme: "Thème 1 · Une longue histoire de la matière",
   ordreTheme: 1,                   // ordre du thème dans le niveau
@@ -69,6 +71,20 @@ export default {
   sources: ["…"],                                   // sources des données et des valeurs
 } satisfies Fiche;
 ```
+
+### `guide.ts`
+
+```ts
+import type { Guide } from "../../core/guide";
+export default {
+  objectif: "comprendre que …",                    // suit « Objectif : » (minuscule initiale)
+  etapes: ["Onglet <strong>…</strong> : …"],         // 3 à 6 étapes concrètes, avec les libellés exacts de l'interface
+  lexique: [{ mot: "Demi-vie T", def: "durée au bout de laquelle …" }], // mots à connaître, définis simplement
+} satisfies Guide;
+```
+
+Affiché en tête du module (bouton « Mode d'emploi »), ouvert tant que l'élève ne l'a pas replié une fois ;
+les questions de la fiche prof y sont reprises, réponses repliées. S'adresser à l'élève (« vous »), sans jargon non défini.
 
 Les chaînes peuvent contenir du HTML simple (`<sub>`, `<sup>`, `<em>`, `<strong>`).
 

@@ -5,6 +5,7 @@ export default {
   numero: 22,
   nom: "Hasard & Modèles",
   resume: "Simulations aléatoires, fluctuation d'échantillonnage, ajustement de modèles et automatismes sur les pourcentages.",
+  question: "Le hasard obéit-il à des règles ?",
   niveau: "premiere",
   theme: "Mathématiques intégrées (programme 2026)",
   ordreTheme: 6,

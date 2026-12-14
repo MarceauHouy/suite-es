@@ -4,6 +4,7 @@ export default {
   numero: 6,
   nom: "Ératosthène",
   resume: "Mesurer la Terre : la méthode d'Ératosthène, la distance à l'horizon, le plus court chemin sur la sphère et la triangulation du méridien.",
+  question: "Comment mesurer la Terre entière sans en faire le tour ?",
   niveau: "premiere",
   theme: "Thème 3 · La Terre, un astre singulier",
   ordreTheme: 3,

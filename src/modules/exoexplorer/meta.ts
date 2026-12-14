@@ -4,6 +4,7 @@ export default {
   numero: 8,
   nom: "ExoExplorer",
   resume: "Explorer plus de 1 300 exoplanètes réelles : méthodes de détection et leurs biais, flux reçu, zone d'habitabilité de leur étoile.",
+  question: "Existe-t-il d'autres Terres autour d'autres étoiles ?",
   niveau: "premiere",
   theme: "Thème 3 · La Terre, un astre singulier",
   ordreTheme: 3,

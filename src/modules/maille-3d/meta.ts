@@ -4,6 +4,7 @@ export default {
   numero: 2,
   nom: "Maille 3D",
   resume: "Mailles cubiques en 3D : comptage des atomes, masse volumique, compacité, cristal ou solide amorphe.",
+  question: "Comment les atomes sont-ils rangés dans un cristal ?",
   niveau: "premiere",
   theme: "Thème 1 · Une longue histoire de la matière",
   ordreTheme: 1,

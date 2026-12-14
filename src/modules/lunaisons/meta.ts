@@ -4,6 +4,7 @@ export default {
   numero: 7,
   nom: "Lunaisons",
   resume: "Phases de la Lune vues de dessus et depuis la Terre, mois synodique et sidéral, référentiels géocentrique et héliocentrique.",
+  question: "Pourquoi la Lune change-t-elle de forme au fil du mois ?",
   niveau: "premiere",
   theme: "Thème 3 · La Terre, un astre singulier",
   ordreTheme: 3,

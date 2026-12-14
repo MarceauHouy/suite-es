@@ -5,6 +5,7 @@ export default {
   numero: 10,
   nom: "Numérison",
   resume: "Échantillonner et quantifier un son, l'écouter, calculer la taille du fichier et comparer les compressions.",
+  question: "Comment un son devient-il un fichier de nombres ?",
   niveau: "premiere",
   theme: "Thème 4 · Son et musique, porteurs d'information",
   ordreTheme: 4,

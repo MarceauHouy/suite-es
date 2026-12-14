@@ -5,6 +5,7 @@ export default {
   numero: 9,
   nom: "Spectro",
   resume: "Oscilloscope et spectre en direct (micro, générateur, fichier) : fréquence, harmoniques, timbre et gammes.",
+  question: "Qu'est-ce qui distingue deux sons de même hauteur ?",
   niveau: "premiere",
   theme: "Thème 4 · Son et musique, porteurs d'information",
   ordreTheme: 4,

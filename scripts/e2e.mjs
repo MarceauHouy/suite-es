@@ -1,5 +1,5 @@
 // Vérification de bout en bout (Playwright, navigateurs sans interface) des deux distributions :
-//  - site en ligne (dist/, servi en local) : launcher, chaque module ouvert depuis le launcher, fiche prof,
+//  - site en ligne (dist/, servi en local) : launcher, chaque module ouvert depuis le launcher, mode d'emploi, fiche prof,
 //    zéro erreur console, zéro requête externe, service worker enregistré ;
 //  - fichier unique (dist-offline/suite-es-hors-ligne.html) ouvert en file:// : même parcours.
 // Options : --browsers chromium,firefox  --captures (écrit docs/captures/)  --only id1,id2  --evolab (démarre EvoLab)
@@ -91,6 +91,10 @@ async function run(browserName, target) {
     await page.waitForTimeout(1200);
     const alert = await page.$(".module-view [role=alert]");
     if (alert) fail(where, `${id} : le module n'a pas démarré : ${await alert.innerText()}`);
+    // mode d'emploi : ouvert à la première visite, repliable
+    const ne = await page.$$eval(".guide:not([hidden]) .guide-etapes > li", (l) => l.length);
+    if (ne < 3) fail(where, `${id} : mode d'emploi absent ou fermé (${ne} étape(s))`);
+    else await page.click(".guide-head button:has-text('Replier')");
     if (captures && target === "pages" && browserName === "chromium") await page.screenshot({ path: `docs/captures/${id}.png`, fullPage: false });
     // mode projection puis retour
     await page.click(".module-actions button:has-text('Projection')");

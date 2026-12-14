@@ -5,6 +5,7 @@ export default {
   numero: 18,
   nom: "EvoLab — laboratoire complet",
   resume: "Le laboratoire d'évolution expérimentale complet : sélection, dérive, migration, recombinaison, analyses statistiques (version en ligne, interface en anglais).",
+  question: "Comment tester expérimentalement les mécanismes de l'évolution ?",
   niveau: "terminale",
   theme: "Thème 3 · Une histoire du vivant",
   ordreTheme: 3,

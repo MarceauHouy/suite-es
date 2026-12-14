@@ -4,6 +4,7 @@ export default {
   numero: 15,
   nom: "Réseau",
   resume: "Transporter l'électricité (haute tension et pertes par effet Joule), équilibrer production et consommation heure par heure, comprendre l'alternateur.",
+  question: "Pourquoi transporte-t-on l'électricité sous très haute tension ?",
   niveau: "terminale",
   theme: "Thème 2 · Le futur des énergies",
   ordreTheme: 2,

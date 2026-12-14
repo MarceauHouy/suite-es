@@ -4,9 +4,11 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import type { ModuleMeta } from "./core/registry";
 import type { Fiche } from "./core/fiche";
+import type { Guide } from "./core/guide";
 
 const metas = import.meta.glob<{ default: ModuleMeta }>("./modules/*/meta.ts", { eager: true });
 const fiches = import.meta.glob<{ default: Fiche }>("./modules/*/fiche.ts", { eager: true });
+const guides = import.meta.glob<{ default: Guide }>("./modules/*/guide.ts", { eager: true });
 const mounts = import.meta.glob("./modules/*/index.ts");
 const dir = (p: string) => p.split("/").at(-2)!;
 const all = Object.entries(metas).map(([p, m]) => ({ dir: dir(p), m: m.default }));
@@ -17,6 +19,7 @@ describe("registre des modules", () => {
     expect(m.id).toMatch(/^[a-z0-9-]+$/);
     expect(m.nom.length).toBeGreaterThan(2);
     expect(m.resume.length).toBeGreaterThan(10);
+    expect(m.question).toMatch(/\?$/);
     expect(["premiere", "terminale"]).toContain(m.niveau);
     expect(m.disciplines.length).toBeGreaterThan(0);
     expect(m.disciplines.every((d) => ["SVT", "PC", "Maths"].includes(d))).toBe(true);
@@ -32,6 +35,13 @@ describe("registre des modules", () => {
     expect(f.questions.length).toBeGreaterThanOrEqual(3);
     expect(f.questions.length).toBeLessThanOrEqual(5);
     expect(f.questions.every((q) => q.q && q.r)).toBe(true);
+  });
+  it.each(all.map((x) => [x.dir, x]))("%s : mode d'emploi élève (objectif, 3 à 6 étapes)", (_, { dir }) => {
+    const g = guides[`./modules/${dir}/guide.ts`]?.default;
+    expect(g).toBeDefined();
+    expect(g.objectif.length).toBeGreaterThan(20);
+    expect(g.etapes.length).toBeGreaterThanOrEqual(3);
+    expect(g.etapes.length).toBeLessThanOrEqual(6);
   });
   it("le module 21 (IA-Lab) est volontairement absent", () => {
     expect(all.some((x) => x.m.numero === 21)).toBe(false);

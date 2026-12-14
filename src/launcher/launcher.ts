@@ -15,7 +15,7 @@ function matches(m: ModuleMeta): boolean {
   if (state.niveaux.size && !state.niveaux.has(m.niveau)) return false;
   if (state.disciplines.size && !m.disciplines.some((d) => state.disciplines.has(d))) return false;
   if (!state.query) return true;
-  const hay = norm([m.nom, m.resume, m.theme, ...m.motsCles, ...m.bo, String(m.numero)].join(" "));
+  const hay = norm([m.nom, m.question, m.resume, m.theme, ...m.motsCles, ...m.bo, String(m.numero)].join(" "));
   return norm(state.query).split(/\s+/).every((w) => hay.includes(w));
 }
 
@@ -24,6 +24,7 @@ function card(m: ModuleMeta): HTMLElement {
     h("div", { class: "card-icon" }, icon(m.icone, 22)),
     h("div", { class: "card-body" },
       h("h4", null, h("a", { href: `#/${m.id}`, class: "card-link" }, m.nom)),
+      h("p", { class: "card-question" }, m.question),
       h("p", { class: "card-resume" }, m.resume),
       h("p", { class: "card-tags" },
         ...m.disciplines.map((d) => h("span", { class: `tag tag-${d.toLowerCase()}`, title: DISCIPLINES[d] }, d)),
@@ -88,9 +89,13 @@ export function renderLauncher(root: HTMLElement, notice?: string): void {
       h("header", { class: "launcher-head" },
         h("div", null,
           h("h1", { tabindex: "-1" }, "Enseignement scientifique"),
-          h("p", { class: "subtitle" }, "Simulations et outils pour la classe — Première et Terminale, voie générale")),
+          h("p", { class: "subtitle" }, "Des simulations pour manipuler et comprendre le cours — Première et Terminale, voie générale")),
         h("div", { class: "btn-row" }, projBtn, h("button", { type: "button", class: "btn", onclick: aboutDialog }, "À propos"))),
       notice ? h("p", { class: "note note-warning", role: "alert" }, notice) : null,
+      h("ol", { class: "how-to", "aria-label": "Comment ça marche" },
+        h("li", null, h("strong", null, "Choisissez une activité"), " dans la colonne de votre niveau, sous le thème du cours (ou cherchez un mot : « saisons », « ADN »…)."),
+        h("li", null, h("strong", null, "Lisez le mode d'emploi"), " en haut de l'activité : la question, les étapes et les mots à connaître."),
+        h("li", null, h("strong", null, "Manipulez les réglages"), " à gauche et observez les résultats à droite. Testez-vous avec les questions à la fin du mode d'emploi.")),
       h("div", { class: "launcher-tools", role: "search" },
         h("label", { for: "recherche", class: "sr-only" }, "Rechercher un module"),
         search,

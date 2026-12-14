@@ -4,6 +4,7 @@ export default {
   numero: 12,
   nom: "LabCapteur",
   resume: "Acquérir des mesures (micro, carte Arduino ou micro:bit, saisie, fichier CSV), les représenter, les modéliser et estimer leur incertitude.",
+  question: "Comment faire de vraies mesures et en tirer un résultat fiable ?",
   niveau: "premiere",
   theme: "Projet expérimental et numérique",
   ordreTheme: 5,

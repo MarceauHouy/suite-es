@@ -4,6 +4,7 @@ export default {
   numero: 14,
   nom: "Atmosphère",
   resume: "Histoire de l'atmosphère terrestre sur une frise des temps géologiques (dioxygène, Grande Oxydation, extinctions), diagramme d'état de l'eau (Terre, Mars, Vénus), absorption des UV par l'ozone.",
+  question: "Comment l'atmosphère de la Terre est-elle devenue respirable ?",
   niveau: "terminale",
   theme: "Thème 1 · Science, climat et société",
   ordreTheme: 1,

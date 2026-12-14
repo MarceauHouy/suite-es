@@ -4,6 +4,7 @@ export default {
   numero: 13,
   nom: "ClimatLab",
   resume: "Modèle de bilan radiatif forcé par le CO₂ : rétroactions, sensibilité climatique, réponse de l'océan, projections 1850-2100 selon les scénarios SSP du GIEC confrontées aux observations HadCRUT5.",
+  question: "De combien la Terre va-t-elle se réchauffer d'ici 2100 ?",
   niveau: "terminale",
   theme: "Thème 1 · Science, climat et société",
   ordreTheme: 1,

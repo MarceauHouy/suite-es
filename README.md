@@ -9,7 +9,8 @@
 Suite libre et gratuite de simulations et d'outils interactifs pour l'**enseignement scientifique** du
 lycée (tronc commun, voie générale, **Première et Terminale**), pour les professeurs de SVT, de
 physique-chimie et de mathématiques. Une seule application : une page d'accueil donne accès à tous les
-modules, chacun avec sa **fiche prof** (notions du programme, déroulé de séance de 20 à 30 min,
+modules, chacun avec un **mode d'emploi pour l'élève** (question, étapes, mots à connaître, questions
+pour se tester) et une **fiche prof** (notions du programme, déroulé de séance de 20 à 30 min,
 questions élèves avec corrigé, sources).
 
 ![Page d'accueil : les modules classés par niveau et par thème, avec filtres et recherche](docs/captures/launcher.png)

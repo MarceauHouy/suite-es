@@ -4,6 +4,7 @@ export default {
   numero: 16,
   nom: "Empreinte",
   resume: "Rendement d'une chaîne énergétique (diagramme de Sankey), émissions de CO₂ par kWh selon la source d'électricité et le combustible, calculateur d'empreinte carbone d'activités courantes, conversions d'unités d'énergie.",
+  question: "D'où vient l'énergie que j'utilise, et combien de CO₂ émet-elle ?",
   niveau: "terminale",
   theme: "Thème 2 · Le futur des énergies",
   ordreTheme: 2,

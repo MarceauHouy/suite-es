@@ -4,6 +4,7 @@ export default {
   numero: 5,
   nom: "Ensoleillement",
   resume: "Puissance solaire reçue au sommet de l'atmosphère selon la latitude, l'heure et le jour de l'année : saisons et inégale répartition.",
+  question: "Pourquoi fait-il plus chaud en été qu'en hiver ?",
   niveau: "premiere",
   theme: "Thème 2 · Le Soleil, notre source d'énergie",
   ordreTheme: 2,

@@ -5,6 +5,7 @@ export default {
   numero: 17,
   nom: "Capture-Recapture",
   resume: "Estimer l'effectif d'une population inconnue par marquage et recapture : Lincoln-Petersen, Chapman, intervalle de confiance et fluctuation d'échantillonnage.",
+  question: "Comment compter les poissons d'un étang sans les pêcher tous ?",
   niveau: "terminale",
   theme: "Thème 3 · Une histoire du vivant",
   ordreTheme: 3,

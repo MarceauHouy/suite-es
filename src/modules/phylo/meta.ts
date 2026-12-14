@@ -4,6 +4,7 @@ export default {
   numero: 19,
   nom: "Phylo",
   resume: "Construire un arbre phylogénétique par parcimonie à partir d'une matrice de caractères, situer des fossiles et trouver le plus proche ancêtre commun.",
+  question: "Qui est le plus proche parent de qui ?",
   niveau: "terminale",
   theme: "Thème 3 · Une histoire du vivant",
   ordreTheme: 3,

@@ -34,16 +34,18 @@ npm run dev          # http://localhost:5180
 ## Ajouter un module
 
 1. Créer le dossier `src/modules/<id>/` (`<id>` en minuscules avec tirets : ce sera la route `#/<id>`).
-2. Y écrire trois fichiers (modèles complets dans [`docs/API-SOCLE.md`](docs/API-SOCLE.md)) :
-   - `meta.ts` : la fiche d'identité (nom, niveau, thème, disciplines, sous-thèmes du BO, mots-clés, icône) ;
+2. Y écrire quatre fichiers (modèles complets dans [`docs/API-SOCLE.md`](docs/API-SOCLE.md)) :
+   - `meta.ts` : la fiche d'identité (nom, question d'accroche pour l'élève, niveau, thème, disciplines, sous-thèmes du BO, mots-clés, icône) ;
    - `index.ts` : la fonction `mount({ params, view, onCleanup })` qui construit le module avec le socle
      (`slider`, `Chart`, `DataTable`, `createRng`, `linearFit`…) ;
-   - `fiche.ts` : la fiche prof (notions, déroulé de 20 à 30 min, 3 à 5 questions avec corrigé, sources).
+   - `fiche.ts` : la fiche prof (notions, déroulé de 20 à 30 min, 3 à 5 questions avec corrigé, sources) ;
+   - `guide.ts` : le mode d'emploi de l'élève (objectif, 3 à 6 étapes concrètes dans l'interface, mots à connaître) ;
+     les questions de la fiche prof y sont reprises pour que l'élève se teste.
 3. Ajouter un fichier `*.test.ts` qui teste chaque formule avec des valeurs de référence sourcées.
 4. Régénérer le tableau de correspondance : `UPDATE_DOCS=1 npx vitest run src/registry.test.ts`.
 5. Vérifier : `npm run lint && npm test && npm run build && npm run e2e`.
 
-C'est tout : le launcher, le routeur, la fiche prof, le mode projection, la réinitialisation et les
+C'est tout : le launcher, le routeur, la fiche prof, le mode d'emploi, le mode projection, la réinitialisation et les
 deux distributions prennent le module en compte automatiquement.
 
 ## Règles

@@ -4,6 +4,7 @@ export default {
   numero: 11,
   nom: "Décibels",
   resume: "Niveau sonore et échelle logarithmique, addition des niveaux, durée d'exposition admissible, protections auditives et audiogramme.",
+  question: "Deux sons de 80 dB font-ils 160 dB ?",
   niveau: "premiere",
   theme: "Thème 4 · Son et musique, porteurs d'information",
   ordreTheme: 4,

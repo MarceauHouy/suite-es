@@ -5,6 +5,7 @@ export default {
   numero: 1,
   nom: "Demi-Vie",
   resume: "Désintégrations aléatoires d'une population de noyaux, décroissance radioactive, demi-vie et datation au carbone 14 et au potassium-argon.",
+  question: "Peut-on prévoir quand un noyau radioactif va se désintégrer ?",
   niveau: "premiere",
   theme: "Thème 1 · Une longue histoire de la matière",
   ordreTheme: 1,

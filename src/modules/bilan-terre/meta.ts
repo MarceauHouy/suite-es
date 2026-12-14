@@ -4,6 +4,7 @@ export default {
   numero: 4,
   nom: "Bilan Terre",
   resume: "Bilan radiatif de la Terre : albédo, effet de serre et température de surface dans un modèle à une couche.",
+  question: "Pourquoi fait-il 15 °C en moyenne sur Terre, et pas −18 °C ?",
   niveau: "premiere",
   theme: "Thème 2 · Le Soleil, notre source d'énergie",
   ordreTheme: 2,

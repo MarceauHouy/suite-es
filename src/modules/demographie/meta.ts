@@ -4,6 +4,7 @@ export default {
   numero: 20,
   nom: "Démographie",
   resume: "Modéliser l'évolution d'une population réelle (monde, France, Nigeria, Japon) par une suite arithmétique ou géométrique, calculer un temps de doublement, confronter aux projections de l'ONU et à la thèse de Malthus.",
+  question: "Combien serons-nous sur Terre en 2100 ?",
   niveau: "terminale",
   theme: "Thème 3 · Une histoire du vivant",
   ordreTheme: 3,

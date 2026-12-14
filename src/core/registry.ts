@@ -1,6 +1,7 @@
 // Registre des modules. Chaque module déclare sa fiche d'identité dans src/modules/<id>/meta.ts ;
-// le registre les rassemble automatiquement : ajouter un module = ajouter un dossier avec meta.ts, index.ts et fiche.ts.
+// le registre les rassemble automatiquement : ajouter un module = ajouter un dossier avec meta.ts, index.ts, fiche.ts et guide.ts.
 import type { Fiche } from "./fiche";
+import type { Guide } from "./guide";
 
 export type Niveau = "premiere" | "terminale";
 export type Discipline = "SVT" | "PC" | "Maths";
@@ -13,6 +14,8 @@ export interface ModuleMeta {
   nom: string;
   /** Une phrase : ce que fait le module. */
   resume: string;
+  /** Question d'accroche pour l'élève, dans ses mots (carte de l'accueil, mode d'emploi). */
+  question: string;
   niveau: Niveau;
   /** Intitulé du thème du programme, ex. "Thème 2 · Le Soleil, notre source d'énergie". */
   theme: string;
@@ -45,6 +48,7 @@ export type ModuleMount = (ctx: ModuleContext) => void | (() => void) | Promise<
 const metas = import.meta.glob<{ default: ModuleMeta }>("../modules/*/meta.ts", { eager: true });
 const mounts = import.meta.glob<{ default: ModuleMount }>("../modules/*/index.ts");
 const fiches = import.meta.glob<{ default: Fiche }>("../modules/*/fiche.ts");
+const guides = import.meta.glob<{ default: Guide }>("../modules/*/guide.ts");
 
 const dirOf = (path: string) => path.split("/").at(-2)!;
 
@@ -65,6 +69,11 @@ export async function loadMount(id: string): Promise<ModuleMount> {
 
 export async function loadFiche(id: string): Promise<Fiche | null> {
   const loader = fiches[`../modules/${id}/fiche.ts`];
+  return loader ? (await loader()).default : null;
+}
+
+export async function loadGuide(id: string): Promise<Guide | null> {
+  const loader = guides[`../modules/${id}/guide.ts`];
   return loader ? (await loader()).default : null;
 }
 

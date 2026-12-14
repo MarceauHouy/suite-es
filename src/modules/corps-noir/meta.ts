@@ -4,6 +4,7 @@ export default {
   numero: 3,
   nom: "Corps Noir",
   resume: "Spectre de Planck selon la température : loi de Wien, loi de Stefan-Boltzmann et couleur des corps chauds.",
+  question: "Pourquoi un objet change-t-il de couleur quand il chauffe ?",
   niveau: "premiere",
   theme: "Thème 2 · Le Soleil, notre source d'énergie",
   ordreTheme: 2,
