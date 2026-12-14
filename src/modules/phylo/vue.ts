@@ -5,6 +5,9 @@ import { cle, placerCaracteres, type Arbre, type Matrice } from "./model";
 
 const INK = "#1b1b1b", BLUE = "#0b5cad", RED = "#c0392b", GREEN = "#1e7a3c";
 
+/** Légende en HTML sous l'arbre : dans le SVG, elle était coupée à droite (et illisible en projection). */
+export const LEGENDE_ARBRE = "Nombres verts : caractères acquis sur la branche (innovations) ; −n en rouge : retour à l'état ancestral.";
+
 export function cladogramme(m: Matrice, ingroupe: Arbre, opts: { surligne?: Arbre | null; fossile?: number | null } = {}): SVGSVGElement {
   const fs = isProjection() ? 17 : 13;
   const places = placerCaracteres(m, ingroupe);
@@ -15,7 +18,7 @@ export function cladogramme(m: Matrice, ingroupe: Arbre, opts: { surligne?: Arbr
   const rowH = fs * 2.6, largeurNom = Math.max(...m.taxons.map((_, i) => nomAffiche(i).length)) * fs * 0.58 + 20;
   const profondeur = (a: Arbre): number => (typeof a === "number" ? 0 : 1 + Math.max(profondeur(a[0]), profondeur(a[1])));
   const P = profondeur(ingroupe) + 1;
-  const W = Math.max(640, largeurNom + 30 + P * 48), pasX = (W - largeurNom - 30) / P, H = ordre.length * rowH + 30 + fs * 1.5;
+  const W = Math.max(640, largeurNom + 30 + P * 48), pasX = (W - largeurNom - 30) / P, H = ordre.length * rowH + 30;
   const yFeuille = (i: number) => 20 + ordre.indexOf(i) * rowH + rowH / 2;
   const el = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", class: "phylo-svg", "aria-label": `Arbre phylogénétique : ${texteArbre(m, ingroupe)}` });
   const xFeuilles = 20 + P * pasX;
@@ -48,7 +51,6 @@ export function cladogramme(m: Matrice, ingroupe: Arbre, opts: { surligne?: Arbr
     el.append(svg("text", { x: xFeuilles + 8, y: yFeuille(i) + fs / 3, "font-size": fs, fill: i === opts.fossile ? BLUE : INK, "font-style": i === m.externe ? "italic" : "normal", "font-weight": i === opts.fossile ? 700 : 400 },
       nomAffiche(i)));
   }
-  el.append(svg("text", { x: 20, y: H - 8, "font-size": fs - 2, fill: "#444" }, "Nombres verts : caractères acquis sur la branche (innovations) ; −n en rouge : retour à l'état ancestral."));
   return el;
 }
 

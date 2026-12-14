@@ -5,7 +5,7 @@ import { downloadSVGAsPNG } from "../../core/files";
 import { onProjectionChange } from "../../core/projection";
 import { parcimonie, nombreArbres, ancetreCommun, placements, retirer, feuilles, placerCaracteres, cle, MAX_EXHAUSTIF, MAX_CARACTERES, type Matrice, type Arbre, type Resultat } from "./model";
 import { JEUX } from "./jeux";
-import { cladogramme, texteArbre } from "./vue";
+import { cladogramme, LEGENDE_ARBRE, texteArbre } from "./vue";
 import "./phylo.css";
 
 const copie = (m: Matrice): Matrice => ({ taxons: [...m.taxons], caracteres: [...m.caracteres], etats: m.etats.map((l) => [...l]), externe: m.externe });
@@ -119,7 +119,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     const best = listePlacements[0].score, nbBest = listePlacements.filter((p) => p.score === best).length;
     rFos.set(`à côté de : ${nomClade(listePlacements[0].sous)}`, nbBest > 1 ? `${nbBest} placements ex aequo` : undefined);
     rFosS.set(String(listePlacements[placementChoisi].score), `meilleur : ${best}`);
-    zoneFos.replaceChildren(cladogramme(m, listePlacements[placementChoisi].arbre, { fossile: k }));
+    zoneFos.replaceChildren(cladogramme(m, listePlacements[placementChoisi].arbre, { fossile: k }), h("p", { class: "help" }, LEGENDE_ARBRE));
     tableFos.replaceChildren(h("div", { class: "table-scroll" }, h("table", { class: "data-table" },
       h("caption", null, `Placements possibles de ${m.taxons[k]} (cliquer pour afficher)`),
       h("thead", null, h("tr", null, h("th", { scope: "col" }, "Score"), h("th", { scope: "col", class: "phylo-gauche" }, "Greffé sur la branche menant à"))),
@@ -137,7 +137,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     rRech.set(res.exhaustif ? "exhaustive" : "heuristique", `${res.examines.toLocaleString("fr-FR")} arbres examinés`);
     navArbre.hidden = false;
     (navArbre.children[0] as HTMLButtonElement).disabled = (navArbre.children[1] as HTMLButtonElement).disabled = res.meilleurs.length < 2;
-    zoneArbre.replaceChildren(cladogramme(m, a, { surligne: mrca }), h("p", { class: "sr-only" }, texteArbre(m, a)));
+    zoneArbre.replaceChildren(cladogramme(m, a, { surligne: mrca }), h("p", { class: "help" }, LEGENDE_ARBRE), h("p", { class: "sr-only" }, texteArbre(m, a)));
     legende.replaceChildren(...m.caracteres.map((c) => h("li", null, c)));
     if (x === m.externe || y === m.externe) infoMrca.replaceChildren(note("Plus proche ancêtre commun", "Le groupe externe partage avec tous les autres l'ancêtre de la racine : choisir deux taxons de l'ingroupe.", "info"));
     else if (mrca) {
