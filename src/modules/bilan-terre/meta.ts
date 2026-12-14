@@ -10,6 +10,6 @@ export default {
   ordreTheme: 2,
   disciplines: ["PC", "SVT"],
   bo: ["2.2"],
-  motsCles: ["bilan radiatif", "albédo", "effet de serre", "température d'équilibre", "modèle", "rayonnement infrarouge", "puissance solaire", "Stefan-Boltzmann", "atmosphère", "climat"],
+  motsCles: ["bilan radiatif", "albédo", "effet de serre", "température d'équilibre", "modèle", "rayonnement infrarouge", "puissance solaire", "Stefan-Boltzmann", "atmosphère", "climat", "glace"],
   icone: "M12 7 a5 5 0 1 0 0.01 0 M12 2 L12 4 M5 5 L6.5 6.5 M19 5 L17.5 6.5 M3 21 Q12 15 21 21",
 } satisfies ModuleMeta;

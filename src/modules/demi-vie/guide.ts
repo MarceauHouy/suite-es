@@ -4,7 +4,7 @@ export default {
   objectif: "comprendre que la désintégration d'un noyau est due au hasard, mais qu'un grand nombre de noyaux suit une loi prévisible ; savoir lire une demi-vie et dater un objet.",
   etapes: [
     "Mode <strong>Simulation</strong>, N<sub>0</sub> = 100 : cliquez sur <strong>▶ Lecture</strong> et regardez la grille « Les noyaux un par un ». Pouvez-vous deviner quel noyau disparaîtra au pas suivant ?",
-    "Avec le curseur <strong>Lecture au curseur</strong> sous le graphique, trouvez la date où il reste la moitié des noyaux (N<sub>0</sub>/2), puis le quart (N<sub>0</sub>/4). Comparez à la demi-vie T réglée à gauche.",
+    "Avec le curseur <strong>Lecture au curseur</strong> sous le graphique, trouvez la date où il reste la moitié des noyaux (N<sub>0</sub>/2), puis le quart (N<sub>0</sub>/4). Comparez à la demi-vie T que vous avez réglée.",
     "Réglez N<sub>0</sub> = 10 et cliquez sur <strong>Ajouter 10 tirages</strong> : les courbes sont très différentes. Recommencez avec N<sub>0</sub> = 10 000 : elles se superposent presque. Pourquoi ?",
     "Passez en mode <strong>Datation</strong> : choisissez Ötzi et lisez son âge avec le carbone 14. Essayez ensuite le potassium-argon, qui date les roches volcaniques.",
   ],

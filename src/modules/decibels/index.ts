@@ -14,13 +14,13 @@ const duree = (h: number) => (h > 24 ? "plus de 24 h" : h >= 1 ? `${fmt(h, 3)} h
 const mount: ModuleMount = ({ params, view, onCleanup }) => {
   // ---------- 1. échelle ----------
   const L = slider({ label: "Niveau sonore L", min: 0, max: 140, step: 1, value: 60, unit: "dB", format: (v) => fixed(v, 0), onInput: update });
-  const N = slider({ label: "Nombre de sources identiques", min: 1, max: 100, step: 1, value: 2, format: (v) => fixed(v, 0), onInput: update });
+  const N = slider({ label: "Nombre de sources identiques", min: 1, max: 100, step: 1, value: 1, format: (v) => fixed(v, 0), onInput: update });
   const L1 = slider({ label: "Source 1", min: 0, max: 120, step: 1, value: 80, unit: "dB", format: (v) => fixed(v, 0), onInput: update });
-  const L2 = slider({ label: "Source 2", min: 0, max: 120, step: 1, value: 80, unit: "dB", format: (v) => fixed(v, 0), onInput: update });
+  const L2 = slider({ label: "Source 2", min: 0, max: 120, step: 1, value: 0, unit: "dB", format: (v) => fixed(v, 0), onInput: update });
   const L3 = slider({ label: "Source 3", min: 0, max: 120, step: 1, value: 0, unit: "dB", format: (v) => fixed(v, 0), onInput: update, help: "0 dB : source éteinte (ignorée)." });
   const gEch = group("Échelle et addition", L.el, N.el, L1.el, L2.el, L3.el);
   const LD = slider({ label: "Niveau à 1 m de la source", min: 60, max: 130, step: 1, value: 100, unit: "dB", format: (v) => fixed(v, 0), onInput: update });
-  const DIST = slider({ label: "Distance", min: 1, max: 100, log: true, value: 2, unit: "m", format: (v) => fmt(v, 3), onInput: update });
+  const DIST = slider({ label: "Distance", min: 1, max: 100, log: true, value: 1, unit: "m", format: (v) => fmt(v, 3), onInput: update });
   const gDist = group("Distance à la source", LD.el, DIST.el);
 
   // ---------- 2. risques ----------
@@ -60,11 +60,11 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   const echelle = h("ol", { class: "db-echelle", "aria-label": "Échelle des niveaux sonores" });
   const cDist = new Chart(h("div"), { x: { label: "Distance", unit: "m", log: true }, y: { label: "Niveau", unit: "dB" }, title: "Décroissance avec la distance (source ponctuelle, champ libre)", exportName: "niveau-distance", height: 260 });
   t1.append(h("div", { class: "readouts" }, rI.el, rX.el), h("div", { class: "db-grid" }, echelle, h("div", null,
-    note("Une échelle logarithmique", "L = 10·log(I/I₀) avec I₀ = 10<sup>−12</sup> W·m<sup>−2</sup>. Quand l'intensité est multipliée par 10, le niveau augmente de 10 dB ; quand elle est multipliée par 2, il augmente de 3 dB. Cette échelle correspond mieux à notre perception, qui s'étend de 10<sup>−12</sup> à 1 W·m<sup>−2</sup>."),
+    note("Une échelle logarithmique", "L = 10·log(I/I₀) avec I₀ = 10<sup>−12</sup> W·m<sup>−2</sup>. Quand l'intensité est multipliée par 10, le niveau augmente de 10 dB ; quand elle est multipliée par 2, il augmente de 3 dB. Cette échelle correspond mieux à notre perception, qui s'étend de 10<sup>−12</sup> à 1 W·m<sup>−2</sup>.", "explication"),
     h("div", { class: "readouts" }, rN.el, rS.el),
-    note("Les décibels ne s'additionnent pas", "Ce sont les intensités qui s'ajoutent : L = 10·log(10<sup>L₁/10</sup> + 10<sup>L₂/10</sup> + …). Deux sources de 80 dB donnent 83 dB, pas 160 dB ; dix sources de 70 dB donnent 80 dB."))),
+    note("Les décibels ne s'additionnent pas", "Ce sont les intensités qui s'ajoutent : L = 10·log(10<sup>L₁/10</sup> + 10<sup>L₂/10</sup> + …). Deux sources de 80 dB donnent 83 dB, pas 160 dB ; dix sources de 70 dB donnent 80 dB.", "explication"))),
     h("h3", null, "Distance"), h("div", { class: "readouts" }, rD.el), cDist.el,
-    note("Doubler la distance", "Pour une source ponctuelle sans obstacle, l'intensité varie comme 1/d² : doubler la distance divise l'intensité par 4, soit −6 dB. En salle, les réflexions sur les murs rendent la décroissance plus faible.", "warning"));
+    note("Doubler la distance", "Pour une source ponctuelle sans obstacle, l'intensité varie comme 1/d² : doubler la distance divise l'intensité par 4, soit −6 dB. En salle, les réflexions sur les murs rendent la décroissance plus faible.", "explication"));
 
   // vue 2
   const rDose = readout("Dose journalière"), rLex = readout("Niveau équivalent sur 8 h L_EX,8h", "dB(A)"), rAdm = readout("Durée admissible au niveau de l'activité 1");

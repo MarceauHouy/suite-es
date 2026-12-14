@@ -290,7 +290,11 @@ export class Chart {
     ctx.beginPath(); ctx.rect(left, top, pw, ph); ctx.clip();
     for (const b of this.ann.xbands ?? []) {
       ctx.fillStyle = b.color; ctx.fillRect(sx(b.from), top, sx(b.to) - sx(b.from), ph);
-      if (b.label) { ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(b.label, (sx(b.from) + sx(b.to)) / 2, top + 4); }
+      if (b.label) {
+        ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "top";
+        const half = ctx.measureText(b.label).width / 2 + 4; // garder l'étiquette dans la zone tracée (graphique étroit sur téléphone)
+        ctx.fillText(b.label, Math.max(left + half, Math.min(left + pw - half, (sx(b.from) + sx(b.to)) / 2)), top + 4);
+      }
     }
     this.opts.drawBefore?.(ctx, scales);
 

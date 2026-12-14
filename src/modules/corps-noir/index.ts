@@ -71,7 +71,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     note("La couleur d'une étoile renseigne sur sa température",
       "Plus une étoile est chaude, plus λ<sub>max</sub> est petite et plus sa couleur tire vers le bleu : Bételgeuse (≈ 3 600 K) paraît orangée, " +
       "le Soleil (5 772 K) blanc-jaune, Sirius (≈ 9 900 K) blanc bleuté. En repérant λ<sub>max</sub> sur le spectre d'une étoile, " +
-      "la loi de Wien donne sa température de surface : T = b / λ<sub>max</sub>, avec b = 2,898 × 10<sup>−3</sup> m·K."),
+      "la loi de Wien donne sa température de surface : T = b / λ<sub>max</sub>, avec b = 2,898 × 10<sup>−3</sup> m·K.", "explication"),
     note("Modèle, pas mesure",
       "Les courbes sont <strong>calculées</strong> avec la loi de Planck pour un corps noir idéal. Le Soleil, un filament, la peau ou le sol " +
       "n'en sont que des approximations. La pastille indique une teinte approchée (calcul colorimétrique CIE 1931), pas la luminosité : " +

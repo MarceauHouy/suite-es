@@ -3,7 +3,7 @@ import type { Guide } from "../../core/guide";
 export default {
   objectif: "explorer de vraies exoplanètes, comprendre comment on les détecte (et ce que ces méthodes ne voient pas) et ce qu'est la zone d'habitabilité.",
   etapes: [
-    "Onglet <strong>Nuage de points</strong> : repérez la Terre et Jupiter (points noirs). Cliquez sur quelques planètes pour lire leur fiche à droite.",
+    "Onglet <strong>Nuage de points</strong> : repérez la Terre et Jupiter (points noirs). Cliquez sur quelques planètes pour lire leur fiche.",
     "Dans les filtres, changez la <strong>méthode de détection</strong> : chaque méthode trouve-t-elle le même genre de planètes ?",
     "Onglet <strong>Biais de détection</strong> : pourquoi trouve-t-on surtout des planètes grosses et proches de leur étoile ? Les « autres Terres » sont-elles vraiment rares ?",
     "Onglet <strong>Zone d'habitabilité</strong> : cherchez TRAPPIST-1 e. Pourquoi la zone est-elle si proche d'une étoile froide ? Être dans la zone suffit-il pour être habitable ?",

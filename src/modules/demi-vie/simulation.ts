@@ -1,5 +1,5 @@
 // Mode « Simulation » : une population de N₀ noyaux, tirages aléatoires animés, comparaison au modèle.
-import { slider, group, readout, toggle, numberInput, button, buttonRow, note } from "../../core/controls";
+import { slider, group, readout, toggle, numberInput, button, buttonRow, note, voirSurMobile } from "../../core/controls";
 import { Chart, type Series, type Annotations } from "../../core/chart";
 import { h } from "../../core/dom";
 import { fmt } from "../../core/format";
@@ -29,7 +29,7 @@ export function mountSimulation(params: HTMLElement, view: HTMLElement, onCleanu
     help: "À chaque pas, chaque noyau a la probabilité p = 1 − 2^(−Δt/T) de se désintégrer." });
   const seedIn = numberInput({ label: "Graine du hasard", value: seed, min: 1, max: 2 ** 31 - 1, digits: 10, onChange: (v) => { seed = Math.round(v); restart(true); },
     help: "Même graine ⇒ même tirage : pratique pour retrouver une expérience." });
-  const playBtn = button("▶ Lecture", () => (playing ? pause() : play()), "primary");
+  const playBtn = button("▶ Lecture", () => { if (playing) pause(); else { play(); voirSurMobile(grid.el); } }, "primary");
   const speed = slider({ label: "Vitesse", min: 1, max: 200, value: 20, log: true, unit: "pas/s", format: (v) => fmt(v, 3) });
   const showModel = toggle({ label: "Modèle N₀·2^(−t/T)", value: true, onChange: render });
   const showMarks = toggle({ label: "Repères N₀/2, N₀/4, N₀/8 et T, 2T, 3T", value: true, onChange: render });
@@ -70,7 +70,7 @@ export function mountSimulation(params: HTMLElement, view: HTMLElement, onCleanu
     note("Hasard individuel, régularité collective",
       "On ne peut pas prévoir <strong>quand</strong> un noyau donné va se désintégrer : seule sa probabilité de le faire pendant Δt est connue. "
       + "Pourtant, pour un grand nombre de noyaux, la moitié a disparu au bout de T, quel que soit le moment où l'on commence à compter : "
-      + "la décroissance est prévisible. Avec 10 noyaux, deux tirages diffèrent beaucoup ; avec 10 000, ils se superposent presque."),
+      + "la décroissance est prévisible. Avec 10 noyaux, deux tirages diffèrent beaucoup ; avec 10 000, ils se superposent presque.", "explication"),
     note("Simulation ou modèle ?",
       "Les courbes en escalier sont des <em>simulations</em> (tirages au hasard). La courbe en tirets est le <em>modèle</em> N(t) = N<sub>0</sub>·2<sup>−t/T</sup> : "
       + "elle décrit la moyenne d'un très grand nombre de tirages, pas un tirage particulier."));

@@ -10,6 +10,6 @@ export default {
   ordreTheme: 3,
   disciplines: ["PC", "SVT", "Maths"],
   bo: ["3.1"],
-  motsCles: ["forme de la Terre", "Ératosthène", "circonférence", "rayon terrestre", "méridien", "horizon", "grand cercle", "orthodromie", "latitude", "longitude", "triangulation", "loi des sinus", "Delambre", "Méchain", "mètre"],
+  motsCles: ["forme de la Terre", "Terre ronde", "rayon de la Terre", "Ératosthène", "circonférence", "rayon terrestre", "méridien", "horizon", "grand cercle", "orthodromie", "latitude", "longitude", "triangulation", "loi des sinus", "Delambre", "Méchain", "mètre"],
   icone: "M12 3 a9 9 0 1 0 0.01 0 M12 3 L12 12 L18 5 M3 12 H21",
 } satisfies ModuleMeta;

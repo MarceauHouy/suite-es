@@ -40,7 +40,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
   const schema = h("div", { class: "panel" });
   const cPertes = new Chart(h("div"), { x: { label: "Tension U", unit: "V", log: true }, y: { label: "Pertes (part de P)", unit: "%", log: true }, title: "Pertes en fonction de la tension (même ligne, même puissance)", exportName: "pertes-tension", height: 280 });
   t1.append(h("div", { class: "readouts" }, rI.el, rR.el, rPJ.el, rEta.el), schema, cPertes.el,
-    note("Pourquoi la haute tension ?", "À puissance P fixée, l'intensité vaut I = P/U : plus la tension est élevée, plus l'intensité est faible. Les pertes par effet Joule R·I² = R·P²/U² sont donc divisées par 4 quand on double la tension, et par 100 quand on la multiplie par 10. Des transformateurs élèvent la tension à la sortie des centrales et l'abaissent près des usagers."),
+    note("Pourquoi la haute tension ?", "À puissance P fixée, l'intensité vaut I = P/U : plus la tension est élevée, plus l'intensité est faible. Les pertes par effet Joule R·I² = R·P²/U² sont donc divisées par 4 quand on double la tension, et par 100 quand on la multiplie par 10. Des transformateurs élèvent la tension à la sortie des centrales et l'abaissent près des usagers.", "explication"),
     note("Simplifications", "Ligne monophasée équivalente, facteur de puissance égal à 1, résistivité à 20 °C. Le réseau réel est triphasé, avec des faisceaux de plusieurs câbles par phase ; il perd environ 2 % de l'énergie transportée sur le réseau de transport.", "warning"));
 
   // ---------- 2. jeu ----------

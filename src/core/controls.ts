@@ -131,7 +131,7 @@ export function numberInput(o: { label: string; value: number; min?: number; max
   const id = newId("num");
   let value = o.value;
   const f = (v: number) => fmt(v, o.digits ?? 6);
-  const inp = h("input", { type: "text", inputmode: "decimal", id, value: f(value) });
+  const inp = h("input", { type: "text", inputmode: "decimal", id, value: f(value), "aria-label": o.unit ? `${o.label} en ${o.unit}` : undefined });
   inp.addEventListener("change", () => {
     const v = parseNumber(inp.value);
     if (Number.isFinite(v)) { value = Math.min(o.max ?? Infinity, Math.max(o.min ?? -Infinity, v)); o.onChange?.(value); }
@@ -164,8 +164,16 @@ export function readout(label: string, unit = "", digits = 4): Readout {
   return { el, set(value, note) { v.textContent = typeof value === "number" ? fmt(value, digits) : typo(value); n.textContent = typo(note ?? ""); } };
 }
 
-/** Encart pédagogique (définition, mise en garde…). */
-export function note(title: string, html: string, kind: "info" | "warning" = "info"): HTMLElement {
+/** Sur téléphone, les réglages sont au-dessus des résultats : après « ▶ », amène à l'écran ce qui s'anime. */
+export function voirSurMobile(el: Element, block: ScrollLogicalPosition = "center"): void {
+  if (!matchMedia("(max-width: 900px)").matches) return; // même seuil que la mise en page une colonne (theme.css)
+  el.scrollIntoView({ block, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/** Encart pédagogique (définition, mise en garde…). « explication » : replié, car il répond à une question
+ *  du mode d'emploi ; l'élève l'ouvre après avoir cherché. */
+export function note(title: string, html: string, kind: "info" | "warning" | "explication" = "info"): HTMLElement {
+  if (kind === "explication") return h("details", { class: "note note-info note-explication" }, h("summary", null, h("strong", null, title), h("span", { class: "help" }, " — à ouvrir après avoir cherché")), h("div", { html }));
   return h("aside", { class: `note note-${kind}` }, h("strong", null, title), h("div", { html }));
 }
 

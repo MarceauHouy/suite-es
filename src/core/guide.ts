@@ -10,6 +10,8 @@ export interface Guide {
   etapes: string[];
   /** Mots du module à connaître, définis simplement. */
   lexique?: { mot: string; def: string }[];
+  /** false : pas de ligne « réglages / graphiques / Réinitialiser » (module sans réglages, comme EvoLab). */
+  aideReglages?: false;
 }
 
 const KEY = "suite-es:guide-vu:";
@@ -31,7 +33,7 @@ export function renderGuide(g: Guide, question: string, fiche: Fiche | null): HT
       h("div", null,
         h("h3", null, "Comment faire"),
         h("ol", { class: "guide-etapes" }, ...g.etapes.map(li)),
-        h("p", { class: "help" }, "Réglages à gauche, résultats à droite. Survolez ou touchez un graphique pour lire une valeur. « Réinitialiser » remet tout comme au départ.")),
+        g.aideReglages === false ? null : h("p", { class: "help" }, "Changez les réglages, puis observez les résultats. Survolez ou touchez un graphique pour lire une valeur. « Réinitialiser » remet les réglages de départ.")),
       g.lexique?.length ? h("div", null,
         h("h3", null, "Mots à connaître"),
         h("dl", { class: "guide-lexique" }, ...g.lexique.flatMap((l) => [h("dt", null, l.mot), h("dd", { html: l.def })]))) : null),

@@ -41,7 +41,7 @@ const mount: ModuleMount = ({ params, view }) => {
   const status = h("p", { role: "status", class: "muted" });
   const intro = h("div", { class: "panel" },
     h("h2", null, "Démarrer le laboratoire"),
-    h("p", null, "Le premier démarrage télécharge environ 36 Mo (moteur Python, NumPy, SciPy), puis EvoLab reste en cache et fonctionne hors connexion. Le moteur met quelques secondes à se lancer."),
+    h("p", null, "Le premier démarrage télécharge environ 36 Mo (moteur Python, NumPy, SciPy), puis EvoLab reste en cache et fonctionne hors connexion. Le moteur met quelques secondes à se lancer. Son interface, en anglais, est prévue pour un écran d'ordinateur : sur téléphone, elle est à l'étroit."),
     h("div", { class: "btn-row" }, start, h("a", { class: "btn", href: "./evolab/index.html", target: "_blank", rel: "noopener" }, "Ouvrir dans un nouvel onglet")),
     status);
   view.append(intro, frameBox);

@@ -1,5 +1,5 @@
 import type { ModuleMount } from "../../core/registry";
-import { slider, segmented, toggle, button, buttonRow, group, readout, note, tabs } from "../../core/controls";
+import { slider, segmented, toggle, button, buttonRow, group, readout, note, tabs, voirSurMobile } from "../../core/controls";
 import { h } from "../../core/dom";
 import { fmt, fixed } from "../../core/format";
 import { onProjectionChange } from "../../core/projection";
@@ -20,7 +20,7 @@ const mount: ModuleMount = ({ params, view, onCleanup }) => {
     options: [{ value: "0", label: "Nouvelle lune" }, { value: "1", label: "Premier quartier" }, { value: "2", label: "Pleine lune" }, { value: "3", label: "Dernier quartier" }],
     onChange: (v) => { stop(); T.set(Math.floor(T.value / T_SYN + 1e-9) * T_SYN + (Number(v) * T_SYN) / 4); update(); },
   });
-  const playBtn = button("▶ Animer", () => (raf ? stop() : start()), "primary");
+  const playBtn = button("▶ Animer", () => { if (raf) stop(); else { start(); voirSurMobile(view, "start"); } }, "primary");
   const vitesse = segmented<string>({ label: "Vitesse de l'animation", value: "2", options: [{ value: "1", label: "1 j/s" }, { value: "2", label: "2 j/s" }, { value: "10", label: "10 j/s" }] });
   const horaires = toggle({ label: "Afficher le lever et le coucher de la Lune", value: false, onChange: update });
   const ref = segmented<"geo" | "helio">({ label: "Référentiel", value: "helio", options: [{ value: "helio", label: "Héliocentrique (Soleil fixe)" }, { value: "geo", label: "Géocentrique (Terre fixe)" }], onChange: update });

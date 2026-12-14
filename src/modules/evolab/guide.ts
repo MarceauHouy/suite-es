@@ -14,4 +14,5 @@ export default {
     { mot: "Groupe témoin", def: "groupe sans le facteur étudié, qui sert de point de comparaison." },
     { mot: "Drift, selection, migration", def: "en français : dérive, sélection, migration, trois mécanismes qui modifient les fréquences des allèles." },
   ],
+  aideReglages: false,
 } satisfies Guide;

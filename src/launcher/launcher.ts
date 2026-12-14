@@ -8,15 +8,17 @@ const REPO = "https://github.com/MarceauHouy/suite-es";
 const state = { query: "", niveaux: new Set<Niveau>(), disciplines: new Set<Discipline>() };
 let unsub: (() => void) | undefined;
 
-/** Texte sans accents ni majuscules, pour la recherche. */
-const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+/** Texte sans accents ni majuscules, pour la recherche (NFKD : « CO₂ » devient « co2 »). */
+const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function matches(m: ModuleMeta): boolean {
   if (state.niveaux.size && !state.niveaux.has(m.niveau)) return false;
   if (state.disciplines.size && !m.disciplines.some((d) => state.disciplines.has(d))) return false;
   if (!state.query) return true;
-  const hay = norm([m.nom, m.question, m.resume, m.theme, ...m.motsCles, ...m.bo, String(m.numero)].join(" "));
-  return norm(state.query).split(/\s+/).every((w) => hay.includes(w));
+  // Début de mot (le point en fait partie : « 1.2 » est un sous-thème), pas sous-chaîne : « son » ne doit pas trouver « saisons » ni « poissons ».
+  const mots = (s: string) => norm(s).split(/[^\p{L}\p{N}.]+/u).filter(Boolean);
+  const hay = mots([m.nom, m.question, m.resume, m.theme, ...m.motsCles, ...m.bo, String(m.numero)].join(" "));
+  return mots(state.query).every((w) => hay.some((x) => x.startsWith(w)));
 }
 
 function card(m: ModuleMeta): HTMLElement {
@@ -77,7 +79,7 @@ export function renderLauncher(root: HTMLElement, notice?: string): void {
     if (!list.length) results.append(h("p", { class: "empty" }, "Aucun module ne correspond. Modifiez la recherche ou les filtres."));
   };
 
-  const search = h("input", { type: "search", id: "recherche", placeholder: "Rechercher : demi-vie, spectre, CO₂…", value: state.query, autocomplete: "off" });
+  const search = h("input", { type: "search", id: "recherche", placeholder: "Ex. : demi-vie, CO₂…", value: state.query, autocomplete: "off" });
   search.addEventListener("input", () => { state.query = search.value.trim(); refresh(); });
   const toggleIn = <T>(set: Set<T>, v: T) => () => { if (set.has(v)) set.delete(v); else set.add(v); refresh(); };
 
@@ -95,7 +97,7 @@ export function renderLauncher(root: HTMLElement, notice?: string): void {
       h("ol", { class: "how-to", "aria-label": "Comment ça marche" },
         h("li", null, h("strong", null, "Choisissez une activité"), " dans la colonne de votre niveau, sous le thème du cours (ou cherchez un mot : « saisons », « ADN »…)."),
         h("li", null, h("strong", null, "Lisez le mode d'emploi"), " en haut de l'activité : la question, les étapes et les mots à connaître."),
-        h("li", null, h("strong", null, "Manipulez les réglages"), " à gauche et observez les résultats à droite. Testez-vous avec les questions à la fin du mode d'emploi.")),
+        h("li", null, h("strong", null, "Manipulez les réglages"), " et observez les résultats. Testez-vous avec les questions à la fin du mode d'emploi.")),
       h("div", { class: "launcher-tools", role: "search" },
         h("label", { for: "recherche", class: "sr-only" }, "Rechercher un module"),
         search,

@@ -1,5 +1,5 @@
 import type { ModuleMount } from "../../core/registry";
-import { button, buttonRow, group, note, numberInput, readout, segmented, slider, toggle } from "../../core/controls";
+import { button, buttonRow, group, note, numberInput, readout, segmented, slider, toggle, voirSurMobile } from "../../core/controls";
 import { Chart, PALETTE, type Series } from "../../core/chart";
 import { h } from "../../core/dom";
 import { fmt } from "../../core/format";
@@ -42,7 +42,7 @@ const mount: ModuleMount = ({ params, view, onCleanup, offline }) => {
     help: "Même graine et mêmes réglages : mêmes tirages (expérience reproductible)." });
   const newDraw = button("Nouveau tirage", () => { seed = randomSeed() % 1000000; seedIn.set(seed); rebuild(); });
 
-  const playBtn = button("▶ Lecture", () => setPlaying(!playing), "primary");
+  const playBtn = button("▶ Lecture", () => { setPlaying(!playing); if (playing) voirSurMobile(trajChart.el); }, "primary");
   const speed = slider({ label: "Vitesse", min: 1, max: 200, value: 20, log: true, unit: "générations/s", format: intFmt });
   const makeChosen = (max: number, value: number) => slider({ label: "Population observée (génotypes)", min: 1, max, step: 1, value, format: (v) => `n° ${Math.round(v)}`, onInput: () => draw(shownT()) });
   let chosen = makeChosen(R.value, 1);

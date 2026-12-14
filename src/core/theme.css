@@ -156,6 +156,8 @@ select, .control input[type="text"], .input-unit input { font: inherit; padding:
 .readout-note { font-size: 0.8rem; color: var(--muted); }
 .note { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.7rem 0.9rem; }
 .note > strong { display: block; margin-bottom: 0.2em; }
+.note-explication > summary { cursor: pointer; }
+.note-explication[open] > summary { margin-bottom: 0.2em; }
 .note-warning { background: var(--warn-bg); border-color: var(--warn-border); }
 .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 2px solid var(--border); }
 .tabs [role="tab"] { font: inherit; padding: 0.5em 1em; border: 1px solid transparent; border-bottom: none; background: none; color: var(--fg); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; margin-bottom: -2px; min-height: 2.4em; }
