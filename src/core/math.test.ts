@@ -112,3 +112,16 @@ describe("CSV et format", () => {
     expect(parseNumber("2,5 × 10⁻³")).toBe(0.0025);
   });
 });
+
+describe("saisie clavier d'un curseur", async () => {
+  const { clampToStep } = await import("./controls");
+  it("arrondit à l'entier si le pas est entier (« 2,5 » sources ne doit pas planter)", () => {
+    expect(clampToStep(2.5, { min: 1, max: 100, step: 1 })).toBe(3);
+    expect(clampToStep(73, { min: 5, max: 500, step: 5 })).toBe(73);
+  });
+  it("garde les décimales sinon, et borne toujours", () => {
+    expect(clampToStep(13.1, { min: 0, max: 24, step: 0.25 })).toBe(13.1);
+    expect(clampToStep(-5, { min: 1, max: 100, step: 1 })).toBe(1);
+    expect(clampToStep(1e12, { min: 0, max: 1 })).toBe(1);
+  });
+});

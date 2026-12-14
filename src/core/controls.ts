@@ -29,6 +29,14 @@ export interface Control<T> {
   setDisabled(d: boolean): void;
 }
 
+/** Valeur saisie au clavier ramenée dans [min, max], et à l'entier si le pas est entier : sans cela, « 2,5 » dans
+ *  un champ entier arrive tel quel au modèle (Array(2.5) lève une exception). On ne force pas la grille du curseur
+ *  (pas de 5 ou 10) : un élève doit pouvoir saisir M = 73 ou 285 DU. */
+export function clampToStep(v: number, o: Pick<SliderOptions, "min" | "max" | "step">): number {
+  if (o.step !== undefined && Number.isInteger(o.step)) v = Math.round(v);
+  return Math.min(o.max, Math.max(o.min, v));
+}
+
 /** Curseur avec étiquette, valeur et unité. La valeur est aussi saisissable au clavier. */
 export function slider(o: SliderOptions): Control<number> {
   const id = newId("sl");
@@ -44,7 +52,7 @@ export function slider(o: SliderOptions): Control<number> {
   range.addEventListener("change", () => emit(true));
   num.addEventListener("change", () => {
     const v = parseNumber(num.value);
-    if (Number.isFinite(v)) { value = Math.min(o.max, Math.max(o.min, v)); range.value = String(toPos(value)); emit(true); }
+    if (Number.isFinite(v)) { value = clampToStep(v, o); range.value = String(toPos(value)); emit(true); }
     num.value = fmtV(value);
   });
   range.setAttribute("aria-valuetext", `${fmtV(value)} ${o.unit ?? ""}`);
